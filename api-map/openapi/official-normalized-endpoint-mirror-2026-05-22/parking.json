@@ -1,0 +1,489 @@
+{
+  "swagger": "2.0",
+  "host": "api.ote-godaddy.com",
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/customers/{customerId}/parking/metrics": {
+      "get": {
+        "tags": [
+          "v1"
+        ],
+        "summary": "Returns a list of parking metrics for the specified customer, using specified filters",
+        "operationId": "getMetrics",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "description": "An identifier for a customer. A special alias MY is supported when accessing the authenticated customer's own data",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "periodStartPtz",
+            "in": "query",
+            "description": "Start of range indicating what time-frame should be returned, ***inclusive***. ISO 8601 date `YYYY-MM-DD` in PT. Default value is the day before current date",
+            "required": false,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "periodEndPtz",
+            "in": "query",
+            "description": "End of range indicating what time-frame should be returned, ***inclusive***. ISO 8601 date `YYYY-MM-DD` in PT. Default value is the day before current date",
+            "required": false,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return",
+            "required": false,
+            "type": "integer",
+            "default": 20,
+            "maximum": 200,
+            "minimum": 1
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip for pagination",
+            "required": false,
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "description": "A unique identifier for the request",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Request was successful",
+            "schema": {
+              "$ref": "#/definitions/MetricList",
+              "required": [
+                "currencyId",
+                "metrics",
+                "pagination"
+              ]
+            }
+          },
+          "401": {
+            "description": "Authentication info not sent or invalid",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "403": {
+            "description": "Authenticated user is not allowed access",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "422": {
+            "description": "Required parameters must be specified in correct format",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "429": {
+            "description": "Too many requests received within interval",
+            "schema": {
+              "$ref": "#/definitions/ErrorLimit"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/v1/customers/{customerId}/parking/metricsByDomain": {
+      "get": {
+        "tags": [
+          "v1"
+        ],
+        "summary": "Returns a list of domain metrics for the specified customer and portfolio, using specified filters",
+        "operationId": "getMetricsByDomain",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "description": "An identifier for a customer. A special alias MY is supported when accessing the authenticated customer's own data",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "Start of range indicating what time-frame should be returned, inclusive. ISO 8601 date YYYY-MM-DD",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "End of range indicating what time-frame should be returned, inclusive. ISO 8601 date YYYY-MM-DD",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "domains",
+            "in": "query",
+            "description": "An array of domains to filter the results. If this filter is not provided, all domains will be returned",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "domainLike",
+            "in": "query",
+            "description": "represent search keyword filtering domains. If not null, `domains` will be ignored",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "portfolioId",
+            "in": "query",
+            "description": "Unique identifier for the portfolio to filter the results. If not provided, all domains within all porfolios will be returned",
+            "required": false,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return",
+            "required": false,
+            "type": "integer",
+            "default": 20,
+            "maximum": 200,
+            "minimum": 1
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip for pagination",
+            "required": false,
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "description": "A unique identifier for the request",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Request was successful",
+            "schema": {
+              "$ref": "#/definitions/MetricByDomainList",
+              "required": [
+                "currencyId",
+                "metrics",
+                "pagination"
+              ]
+            }
+          },
+          "401": {
+            "description": "Authentication info not sent or invalid",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "403": {
+            "description": "Authenticated user is not allowed access",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "422": {
+            "description": "Required parameters must be specified in correct format",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "429": {
+            "description": "Too many requests received within interval",
+            "schema": {
+              "$ref": "#/definitions/ErrorLimit"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "MetricList": {
+      "type": "object",
+      "properties": {
+        "currencyId": {
+          "type": "string",
+          "description": "The currencyId in which `revenue` is returned",
+          "example": "USD",
+          "enum": [
+            "USD"
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Metrics"
+          },
+          "description": "Metrics"
+        },
+        "pagination": {
+          "$ref": "#/definitions/Pagination"
+        }
+      },
+      "required": [
+        "currencyId",
+        "metrics",
+        "pagination"
+      ]
+    },
+    "Metrics": {
+      "type": "object",
+      "properties": {
+        "adClickCount": {
+          "description": "Number of ad clicks for the domain",
+          "type": "integer"
+        },
+        "periodPtz": {
+          "description": "Period indicating the day of the result. ISO 8601 date YYYY-MM-DD in Pacific Time Zone",
+          "format": "iso-datetime",
+          "type": "string"
+        },
+        "revenue": {
+          "description": "Revenue earned for the domain, using micro unit. 1 currency unit = 1,000,000 micro unit. For example, 1 USD = 1,000,000 micro unit with `USD` as `currency`",
+          "type": "integer"
+        },
+        "visitCount": {
+          "description": "Number of visits for the domain",
+          "type": "integer"
+        }
+      },
+      "example": {
+        "adClickCount": 4,
+        "periodPtz": "2020-02-05",
+        "revenue": 4000000,
+        "visitCount": 22
+      },
+      "required": [
+        "adClickCount",
+        "periodPtz",
+        "revenue",
+        "visitCount"
+      ]
+    },
+    "MetricByDomainList": {
+      "type": "object",
+      "properties": {
+        "currencyId": {
+          "type": "string",
+          "description": "The currencyId in which `revenue` is returned",
+          "example": "USD",
+          "enum": [
+            "USD"
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MetricsByDomain"
+          },
+          "description": "Metrics"
+        },
+        "pagination": {
+          "$ref": "#/definitions/Pagination"
+        },
+        "startDate": {
+          "description": "Start of range indicating what time-frame should be returned, inclusive. ISO 8601 date YYYY-MM-DD",
+          "format": "iso-datetime",
+          "type": "string"
+        },
+        "endDate": {
+          "description": "End of range indicating what time-frame should be returned, inclusive. ISO 8601 date YYYY-MM-DD",
+          "format": "iso-datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "currencyId",
+        "metrics",
+        "pagination",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "MetricsByDomain": {
+      "title": "Metrics By Domain",
+      "type": "object",
+      "properties": {
+        "adClickCount": {
+          "description": "Number of ad clicks for the domain",
+          "type": "integer"
+        },
+        "domain": {
+          "description": "The root domain without any subdomains",
+          "format": "domain",
+          "type": "string"
+        },
+        "revenue": {
+          "description": "Revenue earned for the domain, using micro unit. 1 currency unit = 1,000,000 micro unit. For example, 1 USD = 1,000,000 micro unit with `USD` as `currency`",
+          "type": "integer"
+        },
+        "visitCount": {
+          "description": "Number of visits for the domain",
+          "type": "integer"
+        },
+        "pageViewCount": {
+          "description": "Number of page views for the domain",
+          "type": "integer"
+        }
+      },
+      "example": {
+        "adClickCount": 3,
+        "domain": "example.com",
+        "pageViewCount": 4,
+        "revenue": 3000000,
+        "visitCount": 30
+      },
+      "required": [
+        "adClickCount",
+        "domain",
+        "revenue",
+        "visitCount",
+        "pageViewCount"
+      ]
+    },
+    "Pagination": {
+      "properties": {
+        "first": {
+          "description": "URI to access the first page",
+          "type": "string"
+        },
+        "last": {
+          "description": "URI to access the last page",
+          "type": "string"
+        },
+        "next": {
+          "description": "URI to access the next page",
+          "type": "string"
+        },
+        "previous": {
+          "description": "URI to access the previous page",
+          "type": "string"
+        },
+        "total": {
+          "description": "Number of records available",
+          "type": "integer"
+        }
+      }
+    },
+    "Error": {
+      "properties": {
+        "code": {
+          "description": "Short identifier for the error, suitable for indicating the specific error within client code",
+          "format": "constant",
+          "type": "string"
+        },
+        "fields": {
+          "description": "List of the specific fields, and the errors found with their contents",
+          "items": {
+            "$ref": "#/definitions/ErrorField"
+          },
+          "type": "array"
+        },
+        "message": {
+          "description": "Human-readable, English description of the error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ]
+    },
+    "ErrorField": {
+      "properties": {
+        "code": {
+          "description": "Short identifier for the error, suitable for indicating the specific error within client code",
+          "format": "constant",
+          "type": "string"
+        },
+        "message": {
+          "description": "Human-readable, English description of the problem with the contents of the field",
+          "type": "string"
+        },
+        "path": {
+          "description": "<ul>\n<li style='margin-left: 12px;'>JSONPath referring to a field containing an error</li>\n<strong style='margin-left: 12px;'>OR</strong>\n<li style='margin-left: 12px;'>JSONPath referring to a field that refers to an object containing an error, with more detail in `pathRelated`</li>\n</ul>",
+          "format": "json-path",
+          "type": "string"
+        },
+        "pathRelated": {
+          "description": "JSONPath referring to a field containing an error, which is referenced by `path`",
+          "format": "json-path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "code"
+      ]
+    },
+    "ErrorLimit": {
+      "properties": {
+        "code": {
+          "description": "Short identifier for the error, suitable for indicating the specific error within client code",
+          "format": "constant",
+          "type": "string"
+        },
+        "fields": {
+          "description": "List of the specific fields, and the errors found with their contents",
+          "items": {
+            "$ref": "#/definitions/ErrorField"
+          },
+          "type": "array"
+        },
+        "message": {
+          "description": "Human-readable, English description of the error",
+          "type": "string"
+        },
+        "retryAfterSec": {
+          "description": "Number of seconds to wait before attempting a similar request",
+          "format": "integer-positive",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "retryAfterSec",
+        "code"
+      ]
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "basePath": ""
+}

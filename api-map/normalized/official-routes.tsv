@@ -1,0 +1,139 @@
+api	risk_class	execution_barrier	method	path	operationId	summary	host	sandbox_base_url
+abuse	read	none	GET	/v1/abuse/tickets	getTickets	List all abuse tickets ids that match user provided filters	api.ote-godaddy.com	https://api.ote-godaddy.com
+abuse	write	requires_allow_writes	POST	/v1/abuse/tickets	createTicket	Create a new abuse ticket	api.ote-godaddy.com	https://api.ote-godaddy.com
+abuse	read	none	GET	/v1/abuse/tickets/{ticketId}	getTicketInfo	Return the abuse ticket data for a given ticket id	api.ote-godaddy.com	https://api.ote-godaddy.com
+abuse	read	none	GET	/v2/abuse/tickets	getTicketsV2	List all abuse tickets ids that match user provided filters	api.ote-godaddy.com	https://api.ote-godaddy.com
+abuse	write	requires_allow_writes	POST	/v2/abuse/tickets	createTicketV2	Create a new abuse ticket	api.ote-godaddy.com	https://api.ote-godaddy.com
+abuse	read	none	GET	/v2/abuse/tickets/{ticketId}	getTicketInfoV2	Return the abuse ticket data for a given ticket id	api.ote-godaddy.com	https://api.ote-godaddy.com
+aftermarket	read	none	GET	/v1/customers/{customerId}/auctions/listings	getListings	Get listings from GoDaddy Auctions		
+aftermarket	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/aftermarket/listings	deleteListings	Remove listings from GoDaddy Auction		
+aftermarket	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/aftermarket/listings/expiry	addExpiryListings	Add expiry listings into GoDaddy Auction		
+agreements	read	none	GET	/v1/agreements	get	Retrieve Legal Agreements for provided agreements keys	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents	searchANSName	Search the ANSName Registry with flexible criteria	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/agents/register	registerAgent	Register a new agent with the ANS	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	validation	none	POST	/v1/agents/resolution	resolveANSName	Resolve an ANSName to an endpoint	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents/{agentId}	getAgent	Get agent details	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	destructive	requires_allow_writes_and_explicit_confirm	POST	/v1/agents/{agentId}/revoke	revokeAgent	Revoke an active agent or cancel a pending registration	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	validation	none	POST	/v1/agents/{agentId}/verify-acme	validateRegistration	Trigger ACME validation	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	write	requires_allow_writes	POST	/v1/agents/{agentId}/verify-dns	verifyDnsRecords	Verify DNS records configured	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents/{agentId}/certificates/identity	getAgentIdentityCertificateByAgentId	Get agent's identity certificates	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	write	requires_allow_writes	POST	/v1/agents/{agentId}/certificates/identity	submitAgentIdentityCsrByAgentId	Submit identity certificate CSR	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents/{agentId}/certificates/server	getAgentServerCertificateByAgentId	Get agent's server certificates	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/agents/{agentId}/certificates/server/renewal	submitServerCertificateRenewal	Submit server certificate renewal request	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents/{agentId}/certificates/server/renewal	getServerCertificateRenewalStatus	Get pending renewal status	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/agents/{agentId}/certificates/server/renewal	cancelServerCertificateRenewal	Cancel pending renewal	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/agents/{agentId}/certificates/server/renewal/verify-acme	verifyAcmeChallenges	Verify ACME challenges for pending server cert renewal	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents/{agentId}/csrs/{csrId}/status	getAgentCsrStatusByAgentId	Get CSR status	api.ote-godaddy.com	https://api.ote-godaddy.com
+ans	read	none	GET	/v1/agents/events	getAgentEvents	Retrieve ANS agent events	api.ote-godaddy.com	https://api.ote-godaddy.com
+auctions	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/customers/{customerId}/aftermarket/listings/bids	placeBids	Places multiple bids with a single request.		
+certificates	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/certificates	certificate_create	Create a pending order for certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	validation	none	POST	/v1/certificates/validate	certificate_validate	Validate a pending order for certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v1/certificates/{certificateId}	certificate_get	Retrieve certificate details	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v1/certificates/{certificateId}/actions	certificate_action_retrieve	Retrieve all certificate actions	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	write	requires_allow_writes	POST	/v1/certificates/{certificateId}/email/{emailId}/resend	certificate_resend_email	Resend an email	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	write	requires_allow_writes	POST	/v1/certificates/{certificateId}/email/resend/{emailAddress}	certificate_alternate_email_address	Add alternate email address	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	write	requires_allow_writes	POST	/v1/certificates/{certificateId}/email/{emailId}/resend/{emailAddress}	certificate_resend_email_address	Resend email to email address	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v1/certificates/{certificateId}/email/history	certificate_email_history	Retrieve email history	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/certificates/{certificateId}/callback	certificate_callback_delete	Unregister system callback	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v1/certificates/{certificateId}/callback	certificate_callback_get	Retrieve system stateful action callback url	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	purchase_or_billing	requires_allow_writes_and_purchase_confirm	PUT	/v1/certificates/{certificateId}/callback	certificate_callback_replace	Register of certificate action callback	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	destructive	requires_allow_writes_and_explicit_confirm	POST	/v1/certificates/{certificateId}/cancel	certificate_cancel	Cancel a pending certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v1/certificates/{certificateId}/download	certificate_download	Download certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	write	requires_allow_writes	POST	/v1/certificates/{certificateId}/reissue	certificate_reissue	Reissue active certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/certificates/{certificateId}/renew	certificate_renew	Renew active certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	destructive	requires_allow_writes_and_explicit_confirm	POST	/v1/certificates/{certificateId}/revoke	certificate_revoke	Revoke active certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v1/certificates/{certificateId}/siteSeal	certificate_siteseal_get	Get Site seal	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	write	requires_allow_writes	POST	/v1/certificates/{certificateId}/verifyDomainControl	certificate_verifydomaincontrol	Check Domain Control	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/certificates	certificate_get_entitlement	Search for certificate details by entitlement	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/certificates	certificate_create	Create a pending order for certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	write	requires_allow_writes	POST	/v2/certificates/{certificateId}/reissue	certificate_reissue	Reissue active certificate	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/certificates/download	certificate_download_entitlement	Download certificate by entitlement	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/customers/{customerId}/certificates	getCustomerCertificatesByCustomerId	Retrieve customer's certificates	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/customers/{customerId}/certificates/{certificateId}	getCertificateDetailByCertIdentifier	Retrieve individual certificate details	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/customers/{customerId}/certificates/{certificateId}/domainVerifications	getDomainInformationByCertificateId	Retrieve domain verification status	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/customers/{customerId}/certificates/{certificateId}/domainVerifications/{domain}	getDomainDetailsByDomain	Retrieve detailed information for supplied domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/customers/{customerId}/certificates/acme/externalAccountBinding	getAcmeExternalAccountBinding	Retrieves the external account binding for the specified customer	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/certificates/subscriptions/search	retrieveSslByDomainReseller	Get a page of subscriptions by domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+certificates	read	none	GET	/v2/certificates/subscription/{guid}	retrieveSslByDomainSubscriptionReseller	GET a page of certificates for a specific domain product	api.ote-godaddy.com	https://api.ote-godaddy.com
+countries	read	none	GET	/v1/countries	getCountries	Retrieves summary country information for the provided marketId and filters	api.ote-godaddy.com	https://api.ote-godaddy.com
+countries	read	none	GET	/v1/countries/{countryKey}	getCountry	Retrieves country and summary state information for provided countryKey	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains	list	Retrieve a list of Domains for the specified Shopper	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/agreements	getAgreement	Retrieve the legal agreement(s) required to purchase the specified TLD and add-ons	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/available	available	Determine whether or not the specified domain is available for purchase	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	validation	none	POST	/v1/domains/available	availableBulk	Determine whether or not the specified domains are available for purchase	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	validation	none	POST	/v1/domains/contacts/validate	ContactsValidate	Validate the request body using the Domain Contact Validation Schema for specified domains.	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/domains/purchase	purchase	Purchase and register the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/purchase/schema/{tld}	schema	Retrieve the schema to be submitted when registering a Domain for the specified TLD	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	validation	none	POST	/v1/domains/purchase/validate	validate	Validate the request body using the Domain Purchase Schema for the specified TLD	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/suggest	suggest	Suggest alternate Domain names based on a seed Domain, a set of keywords, or the shopper's purchase history	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/tlds	tlds	Retrieves a list of TLDs supported and enabled for sale	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/domains/{domain}	cancel	Cancel a purchased domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/{domain}	get	Retrieve details for the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PATCH	/v1/domains/{domain}	update	Update details for the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PATCH	/v1/domains/{domain}/contacts	updateContacts	Update domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/domains/{domain}/privacy	cancelPrivacy	Submit a privacy cancellation request for the given domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/domains/{domain}/privacy/purchase	purchasePrivacy	Purchase privacy for a specified domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PATCH	/v1/domains/{domain}/records	recordAdd	Add the specified DNS Records to the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PUT	/v1/domains/{domain}/records	recordReplace	Replace all DNS Records for the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v1/domains/{domain}/records/{type}/{name}	recordGet	Retrieve DNS Records for the specified Domain, optionally with the specified Type and/or Name	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PUT	/v1/domains/{domain}/records/{type}/{name}	recordReplaceTypeName	Replace all DNS Records for the specified Domain with the specified Type and Name	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/domains/{domain}/records/{type}/{name}	recordDeleteTypeName	Delete all DNS Records for the specified Domain with the specified Type and Name	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PUT	/v1/domains/{domain}/records/{type}	recordReplaceType	Replace all DNS Records for the specified Domain with the specified Type	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/domains/{domain}/renew	renew	Renew the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/domains/{domain}/transfer	transferIn	Purchase and start or restart transfer process	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	POST	/v1/domains/{domain}/verifyRegistrantEmail	verifyEmail	Re-send Contact E-mail Verification for specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/{domain}		Retrieve details for the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v2/customers/{customerId}/domains/{domain}/changeOfRegistrant		Cancels a pending change of registrant request for a given domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/{domain}/changeOfRegistrant		Retrieve change of registrant information	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PATCH	/v2/customers/{customerId}/domains/{domain}/dnssecRecords		Add the specifed DNSSEC records to the domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v2/customers/{customerId}/domains/{domain}/dnssecRecords		Remove the specifed DNSSEC record from the domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PUT	/v2/customers/{customerId}/domains/{domain}/nameServers		Replaces the existing name servers on the domain.	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/{domain}/privacy/forwarding		Retrieve privacy email forwarding settings showing where emails are delivered	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PATCH	/v2/customers/{customerId}/domains/{domain}/privacy/forwarding		Update privacy email forwarding settings to determine how emails are delivered	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/redeem		Purchase a restore for the given domain to bring it out of redemption	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/renew		Renew the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transfer		Purchase and start or restart transfer process	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/{domain}/transfer		Query the current transfer status	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	validation	none	POST	/v2/customers/{customerId}/domains/{domain}/transfer/validate		Validate the request body using the Domain Transfer Schema for the specified TLD	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferInAccept		Accepts the transfer in	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferInCancel		Cancels the transfer in	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferInRestart		Restarts transfer in request from the beginning	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferInRetry		Retries the current transfer in request with supplied Authorization code	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferOut		Initiate transfer out to another registrar for a .uk domain.	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferOutAccept		Accept transfer out	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	POST	/v2/customers/{customerId}/domains/{domain}/transferOutReject		Reject transfer out	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v2/customers/{customerId}/domains/forwards/{fqdn}	domainsForwardsDelete	Submit a forwarding cancellation request for the given fqdn	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/forwards/{fqdn}	domainsForwardsGet	Retrieve the forwarding information for the given fqdn	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PUT	/v2/customers/{customerId}/domains/forwards/{fqdn}	domainsForwardsPut	Modify the forwarding information for the given fqdn	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	POST	/v2/customers/{customerId}/domains/forwards/{fqdn}	domainsForwardsPost	Create a new forwarding configuration for the given FQDN	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/{domain}/actions		Retrieves a list of the most recent actions for the specified domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v2/customers/{customerId}/domains/{domain}/actions/{type}		Cancel the most recent user action for the specified domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/{domain}/actions/{type}		Retrieves the most recent action for the specified domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/notifications		Retrieve the next domain notification	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/notifications/optIn		Retrieve a list of notification types that are opted in	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PUT	/v2/customers/{customerId}/domains/notifications/optIn		Opt in to recieve notifications for the submitted notification types	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/notifications/schemas/{type}		Retrieve the schema for the notification data for the specified notification type	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	POST	/v2/customers/{customerId}/domains/notifications/{notificationId}/acknowledge		Acknowledge a domain notification	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v2/customers/{customerId}/domains/register		Purchase and register the specified Domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/customers/{customerId}/domains/register/schema/{tld}		Retrieve the schema to be submitted when registering a Domain for the specified TLD	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	validation	none	POST	/v2/customers/{customerId}/domains/register/validate		Validate the request body using the Domain Registration Schema for the specified TLD	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/domains/maintenances		Retrieve a list of upcoming system Maintenances	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/domains/maintenances/{maintenanceId}		Retrieve the details for an upcoming system Maintenances	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	read	none	GET	/v2/domains/usage/{yyyymm}		Retrieve api usage request counts for a specific year/month.  The data is retained for a period of three months.	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	PATCH	/v2/customers/{customerId}/domains/{domain}/contacts		Update domain contacts	api.ote-godaddy.com	https://api.ote-godaddy.com
+domains	write	requires_allow_writes	POST	/v2/customers/{customerId}/domains/{domain}/regenerateAuthCode		Regenerate the auth code for the given domain	api.ote-godaddy.com	https://api.ote-godaddy.com
+orders	read	none	GET	/v1/orders	list	Retrieve a list of orders for the authenticated shopper. Only one filter may be used at a time	api.ote-godaddy.com	https://api.ote-godaddy.com
+orders	read	none	GET	/v1/orders/{orderId}	get	Retrieve details for specified order	api.ote-godaddy.com	https://api.ote-godaddy.com
+parking	read	none	GET	/v1/customers/{customerId}/parking/metrics	getMetrics	Returns a list of parking metrics for the specified customer, using specified filters	api.ote-godaddy.com	https://api.ote-godaddy.com
+parking	read	none	GET	/v1/customers/{customerId}/parking/metricsByDomain	getMetricsByDomain	Returns a list of domain metrics for the specified customer and portfolio, using specified filters	api.ote-godaddy.com	https://api.ote-godaddy.com
+shoppers	purchase_or_billing	requires_allow_writes_and_purchase_confirm	POST	/v1/shoppers/subaccount	createSubaccount	Create a Subaccount owned by the authenticated Reseller	api.ote-godaddy.com	https://api.ote-godaddy.com
+shoppers	read	none	GET	/v1/shoppers/{shopperId}	get	Get details for the specified Shopper	api.ote-godaddy.com	https://api.ote-godaddy.com
+shoppers	write	requires_allow_writes	POST	/v1/shoppers/{shopperId}	update	Update details for the specified Shopper	api.ote-godaddy.com	https://api.ote-godaddy.com
+shoppers	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/shoppers/{shopperId}	delete	Request the deletion of a shopper profile	api.ote-godaddy.com	https://api.ote-godaddy.com
+shoppers	read	none	GET	/v1/shoppers/{shopperId}/status	getStatus	Get details for the specified Shopper	api.ote-godaddy.com	https://api.ote-godaddy.com
+shoppers	purchase_or_billing	requires_allow_writes_and_purchase_confirm	PUT	/v1/shoppers/{shopperId}/factors/password	changePassword	Set subaccount's password	api.ote-godaddy.com	https://api.ote-godaddy.com
+subscriptions	read	none	GET	/v1/subscriptions	list	Retrieve a list of Subscriptions for the specified Shopper	api.ote-godaddy.com	https://api.ote-godaddy.com
+subscriptions	read	none	GET	/v1/subscriptions/productGroups	productGroups	Retrieve a list of ProductGroups for the specified Shopper	api.ote-godaddy.com	https://api.ote-godaddy.com
+subscriptions	destructive	requires_allow_writes_and_explicit_confirm	DELETE	/v1/subscriptions/{subscriptionId}	cancel	Cancel the specified Subscription	api.ote-godaddy.com	https://api.ote-godaddy.com
+subscriptions	read	none	GET	/v1/subscriptions/{subscriptionId}	get	Retrieve details for the specified Subscription	api.ote-godaddy.com	https://api.ote-godaddy.com
+subscriptions	purchase_or_billing	requires_allow_writes_and_purchase_confirm	PATCH	/v1/subscriptions/{subscriptionId}	update	Update details for the specified Subscription	api.ote-godaddy.com	https://api.ote-godaddy.com

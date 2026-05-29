@@ -1,0 +1,359 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Auctions API",
+    "version": "1.0.0",
+    "description": "<p>Make sure to verify your account to increase your bid limits. <a href=\"https://www.godaddy.com/help/godaddy-auctions-bidder-verification-process-12416\">https://www.godaddy.com/help/godaddy-auctions-bidder-verification-process-12416</a></p>"
+  },
+  "tags": [
+    {
+      "name": "Auctions",
+      "description": "An API for Auctions related actions."
+    }
+  ],
+  "paths": {
+    "/v1/customers/{customerId}/aftermarket/listings/bids": {
+      "post": {
+        "tags": [
+          "Auctions"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "An identifier for a customer.",
+            "in": "path",
+            "name": "customerId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "An array of bids to be placed.",
+            "in": "body",
+            "required": true,
+            "name": "requestBody",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/BidsCreate"
+              },
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "All bids placed successfully.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/BidPlaced"
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "listingId": 200000,
+                  "isHighestBidder": "true",
+                  "bidId": "e8f0a45d-53c6-49e5-a1f2-08b993960e1b",
+                  "bidAmountUsd": 100000000,
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "207": {
+            "description": "Partial success.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/BidPlaced"
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "listingId": 200000,
+                  "isHighestBidder": "true",
+                  "bidId": "e8f0a45d-53c6-49e5-a1f2-08b993960e1b",
+                  "bidAmountUsd": 100000000,
+                  "status": "SUCCESS"
+                },
+                {
+                  "listingId": 300000,
+                  "bidAmountUsd": 100000000,
+                  "bidFailureReason": "BID_MIN_NOT_MET",
+                  "status": "FAILED"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Query string and/or request body are malformed",
+            "x-error-codes": [
+              "BAD_SYNTAX",
+              "MALFORMED_INPUT"
+            ],
+            "schema": {
+              "$ref": "#/definitions/Error"
+            },
+            "examples": {
+              "application/json": {
+                "code": "MALFORMED_INPUT",
+                "message": "The request was malformed"
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication info not sent or is invalid",
+            "x-error-codes": [
+              "UNAUTHORIZED",
+              "UNABLE_TO_AUTHENTICATE"
+            ],
+            "schema": {
+              "$ref": "#/definitions/Error"
+            },
+            "examples": {
+              "application/json": {
+                "code": "UNABLE_TO_AUTHENTICATE",
+                "message": "Unauthorized : Could not authenticate API key/secret"
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated user is not allowed access",
+            "x-error-codes": [
+              "FORBIDDEN",
+              "BIDDER_BLOCKED",
+              "BIDDER_BANNED",
+              "MISSING_CREDENTIALS"
+            ],
+            "schema": {
+              "$ref": "#/definitions/Error"
+            },
+            "examples": {
+              "application/json": {
+                "code": "MISSING_CREDENTIALS",
+                "message": "Unauthorized : Credentials must be specified"
+              }
+            }
+          },
+          "422": {
+            "description": "Application-specific request error",
+            "x-error-codes": [
+              "MAX_BIDS_PER_REQUEST_EXCEEDED",
+              "DUPLICATE_BIDS"
+            ],
+            "schema": {
+              "$ref": "#/definitions/Error"
+            },
+            "examples": {
+              "application/json": {
+                "code": "DUPLICATE_BIDS",
+                "message": "Bidding request contains multiple bids for listingID 200000"
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests received within interval",
+            "x-error-codes": [
+              "TOO_MANY_REQUESTS"
+            ],
+            "schema": {
+              "$ref": "#/definitions/Error"
+            },
+            "examples": {
+              "application/json": {
+                "code": "TOO_MANY_REQUESTS",
+                "message": "Too many requests received within interval"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "x-error-codes": [
+              "SERVER_ERROR"
+            ],
+            "schema": {
+              "$ref": "#/definitions/Error"
+            },
+            "examples": {
+              "application/json": {
+                "code": "SERVER_ERROR",
+                "message": "Internal server error"
+              }
+            }
+          }
+        },
+        "summary": "Places multiple bids with a single request.",
+        "operationId": "placeBids"
+      }
+    }
+  },
+  "definitions": {
+    "BidsCreate": {
+      "required": [
+        "bidAmountUsd",
+        "tosAccepted",
+        "listingId"
+      ],
+      "properties": {
+        "bidAmountUsd": {
+          "type": "integer",
+          "format": "currency-micro-unit-positive",
+          "description": "Bid amount, in USD micro-units."
+        },
+        "tosAccepted": {
+          "type": "boolean",
+          "description": "Whether the terms of service are accepted.",
+          "example": true
+        },
+        "listingId": {
+          "type": "integer",
+          "description": "A unique identifier of a listing.",
+          "example": 555555
+        }
+      }
+    },
+    "BidPlaced": {
+      "properties": {
+        "isHighestBidder": {
+          "type": "boolean",
+          "example": true
+        },
+        "bidId": {
+          "type": "string",
+          "format": "uuid",
+          "example": "e8f0a45d-53c6-49e5-a1f2-08b993960e1b"
+        },
+        "bidAmountUsd": {
+          "type": "integer",
+          "format": "currency-micro-unit-positive",
+          "example": 100000000
+        },
+        "status": {
+          "type": "string",
+          "example": "SUCCESS",
+          "enum": [
+            "FAILED",
+            "SUCCESS"
+          ]
+        },
+        "failureReason": {
+          "$ref": "#/definitions/BidPlacedFailureReason"
+        }
+      }
+    },
+    "BidPlacedFailureReason": {
+      "description": "The reason the bid could not be placed.",
+      "type": "string",
+      "enum": [
+        "BID_MIN_NOT_MET",
+        "BIDDER_IS_SELLER",
+        "BIDDER_VERIFICATION_SHOPPER_MAX_APPROVED_AMOUNT",
+        "BIDDER_VERIFICATION_SHOPPER_MAX_APPROVED_COUNT",
+        "LISTING_NOT_FOUND",
+        "LISTING_NOT_OPEN",
+        "UNSUPPORTED_TYPE",
+        "USER_TOS"
+      ]
+    },
+    "Error": {
+      "properties": {
+        "code": {
+          "description": "Short identifier for the error, suitable for indicating the specific error within client code",
+          "format": "constant",
+          "type": "string"
+        },
+        "fields": {
+          "description": "List of the specific fields, and the errors found with their contents",
+          "items": {
+            "$ref": "#/definitions/ErrorField"
+          },
+          "type": "array"
+        },
+        "message": {
+          "description": "Human-readable, English description of the error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ]
+    },
+    "ErrorField": {
+      "properties": {
+        "code": {
+          "description": "Short identifier for the error, suitable for indicating the specific error within client code",
+          "format": "constant",
+          "type": "string"
+        },
+        "message": {
+          "description": "Human-readable, English description of the problem with the contents of the field",
+          "type": "string"
+        },
+        "path": {
+          "description": "<ul>\n<li style='margin-left: 12px;'>JSONPath referring to a field containing an error</li>\n<strong style='margin-left: 12px;'>OR</strong>\n<li style='margin-left: 12px;'>JSONPath referring to a field that refers to an object containing an error, with more detail in `pathRelated`</li>\n</ul>",
+          "format": "json-path",
+          "type": "string"
+        },
+        "pathRelated": {
+          "description": "JSONPath referring to a field containing an error, which is referenced by `path`",
+          "format": "json-path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "code"
+      ]
+    },
+    "ErrorLimit": {
+      "properties": {
+        "code": {
+          "description": "Short identifier for the error, suitable for indicating the specific error within client code",
+          "format": "constant",
+          "type": "string"
+        },
+        "fields": {
+          "description": "List of the specific fields, and the errors found with their contents",
+          "items": {
+            "$ref": "#/definitions/ErrorField"
+          },
+          "type": "array"
+        },
+        "message": {
+          "description": "Human-readable, English description of the error",
+          "type": "string"
+        },
+        "retryAfterSec": {
+          "description": "Number of seconds to wait before attempting a similar request",
+          "format": "integer-positive",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "retryAfterSec",
+        "code"
+      ]
+    }
+  },
+  "host": "api.ote-godaddy.com",
+  "schemes": [
+    "https"
+  ],
+  "basePath": "",
+  "x-mcp": {
+    "transport": [
+      "stdio",
+      "http"
+    ],
+    "orchestration": "code",
+    "endpoint_tools": "hidden"
+  }
+}

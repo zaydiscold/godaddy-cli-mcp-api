@@ -1,0 +1,6 @@
+risk_class	operations
+destructive	17
+purchase_or_billing	25
+read	61
+validation	8
+write	27

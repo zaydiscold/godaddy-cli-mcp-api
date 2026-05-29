@@ -1,0 +1,50 @@
+[
+  {
+    "source": "official_developer_portal",
+    "url": "https://developer.godaddy.com/doc",
+    "captured_at": "2026-05-26",
+    "coverage": "Top-level GoDaddy developer documentation portal; links to endpoint-specific API docs and official Swagger JSON."
+  },
+  {
+    "source": "official_swagger",
+    "url": "https://developer.godaddy.com/swagger/swagger_{api}.json",
+    "captured_at": "2026-05-26",
+    "coverage": "12 Swagger groups rechecked live: abuse, aftermarket, agreements, ans, auctions, certificates, countries, domains, orders, parking, shoppers, subscriptions. Current count: 111 paths and 138 operations."
+  },
+  {
+    "source": "official_domains_doc",
+    "url": "https://developer.godaddy.com/doc/endpoint/domains",
+    "captured_at": "2026-05-26",
+    "coverage": "Documents OTE and production base URLs plus domain management, purchase, DNS, forwarding, renewal, transfer, notifications, actions, and usage routes."
+  },
+  {
+    "source": "official_reseller_docs",
+    "url": "https://reseller.godaddy.com/docs",
+    "captured_at": "2026-05-26",
+    "coverage": "Reseller API docs expose Domains, Shoppers, Certificates, Countries, and Websites API sections. Websites remains a separate follow-up map input because it is not in the public developer Swagger set."
+  },
+  {
+    "source": "official_help_api_access",
+    "url": "https://www.godaddy.com/help/how-do-i-access-domain-related-apis-42424",
+    "captured_at": "2026-05-26",
+    "coverage": "Help article confirms domain-related API categories: Aftermarket, Auctions, Domains, Parking, Valuation; also documents plan/usage-limit gates for Domains and Valuation API access."
+  },
+  {
+    "source": "authenticated_browser_cdp",
+    "url": "chrome-cdp://127.0.0.1:9227/target/1DD175A2D05F7600CE6A03776A5CF3EA",
+    "captured_at": "2026-05-26",
+    "coverage": "Logged-in account UI capture across products, renewals/billing, subscriptions, domain portfolio, and domain-control pages. Saved as api-map/browser-cdp-routes-2026-05-26.json with headers, bodies, cookies, localStorage, account URLs, and private values omitted."
+  },
+  {
+    "source": "github_code_search",
+    "url": "https://github.com/search?q=api.godaddy.com%2Fv1%2Fdomains&type=code",
+    "captured_at": "2026-05-26",
+    "coverage": "Public code search shows broad community reuse of /v1/domains and DNS record APIs in DDNS, ACME/certbot, Terraform, pfSense, ddclient, Posh-ACME, and webhook integrations."
+  },
+  {
+    "source": "npm_search",
+    "url": "https://www.npmjs.com/search?q=godaddy",
+    "captured_at": "2026-05-26",
+    "coverage": "Relevant packages include @godaddy/cli, @pipedream/godaddy, @itentialopensource/adapter-godaddy, @framers/agentos-ext-domain-godaddy, godaddy-api, godaddy, and godaddy-dns. Most cover platform apps/webhooks or domains/DNS slices, not the whole registrar/account/browser surface."
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-05-26T21:24:32.343Z",
+  "endpoint": "GET https://api.godaddy.com/v1/domains?limit=1",
+  "status": 200,
+  "content_type": "application/json",
+  "body_shape": "array",
+  "item_count": 1,
+  "sample_keys": [
+    "createdAt",
+    "domain",
+    "domainId",
+    "expirationProtected",
+    "expires",
+    "exposeWhois",
+    "holdRegistrar",
+    "locked",
+    "nameServers",
+    "privacy",
+    "registrarCreatedAt",
+    "renewAuto",
+    "renewDeadline",
+    "renewable",
+    "status",
+    "transferProtected"
+  ],
+  "error_code": null,
+  "privacy": "credentials, headers, response body, domain names, shopper IDs, and raw account values not stored"
+}

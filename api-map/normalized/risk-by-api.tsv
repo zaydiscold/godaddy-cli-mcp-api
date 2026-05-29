@@ -1,0 +1,13 @@
+api	operations	read	validation	write	destructive	purchase_or_billing
+abuse	6	4	0	2	0	0
+aftermarket	3	1	0	0	1	1
+agreements	1	1	0	0	0	0
+ans	16	7	2	2	2	3
+auctions	1	0	0	0	0	1
+certificates	29	15	1	6	3	4
+countries	2	2	0	0	0	0
+domains	65	22	5	16	9	13
+orders	2	2	0	0	0	0
+parking	2	2	0	0	0	0
+shoppers	6	2	0	1	1	2
+subscriptions	5	3	0	0	1	1

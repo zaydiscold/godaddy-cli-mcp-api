@@ -1,0 +1,2503 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "contact": {
+      "name": "ANS Working Group"
+    },
+    "description": "API specification for the Agent Name Service (ANS), a universal directory for secure AI agent discovery and interoperability. ANS provides a protocol-agnostic registry mechanism that leverages Public Key Infrastructure (PKI) certificates for verifiable agent identity and trust.",
+    "title": "Agent Name Service (ANS) API",
+    "version": "1.0.0"
+  },
+  "host": "api.ote-godaddy.com",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/v1/agents": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Agent display name (partial matching supported)",
+            "in": "query",
+            "maxLength": 64,
+            "name": "agentDisplayName",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Target version (flexible matching supported)",
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Target agent host domain",
+            "in": "query",
+            "name": "agentHost",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Target protocol (optional filter) - valid values are 'A2A', 'MCP', 'HTTP-API'",
+            "name": "protocol",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "MCP",
+              "A2A",
+              "HTTP-API"
+            ]
+          },
+          {
+            "default": 20,
+            "description": "Maximum number of results to return (default 20, max 100)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Number of results to skip for pagination (default 0)",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Filter by agent lifecycle status. Can specify multiple values. Defaults to ACTIVE when not provided. Use 'ALL' to return agents of any status. If 'ALL' is included with other status values, only 'ALL' is applied.",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PENDING_DNS",
+                "ACTIVE",
+                "DEPRECATED",
+                "REVOKED",
+                "ALL"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search completed successfully (may return empty results if no agents match criteria)",
+            "schema": {
+              "$ref": "#/definitions/AgentSearchResponse"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid search parameters (e.g., invalid pagination values)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Search"
+        ],
+        "description": "Searches the Agent Name Service registry using flexible criteria such as\npartial agent names, agent host domains, and version ranges. The search\ncan return multiple matching agents along with their metadata and endpoints.\nResults are paginated to handle large datasets efficiently.\n",
+        "operationId": "searchANSName",
+        "summary": "Search the ANSName Registry with flexible criteria"
+      }
+    },
+    "/v1/agents/register": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Agent registration request",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AgentRegistrationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Registration accepted, validation required (external domains)",
+            "examples": {
+              "application/json": {
+                "agentId": "550e8400-e29b-41d4-a716-446655440000",
+                "ansName": "ans://v1.0.0.external-domain.com",
+                "challenge": {
+                  "dnsRecord": {
+                    "name": "_acme-challenge.external-domain.com",
+                    "type": "TXT",
+                    "value": "example"
+                  },
+                  "keyAuthorization": "example.thumbprint",
+                  "token": "example",
+                  "type": "DNS_01"
+                },
+                "expiresAt": "2025-11-13T16:30:00Z",
+                "links": [
+                  {
+                    "href": "https://api.godaddy.com/v1/agents/550e8400-e29b-41d4-a716-446655440000/challenge",
+                    "rel": "challenge"
+                  }
+                ],
+                "nextSteps": [
+                  {
+                    "action": "CONFIGURE_DNS",
+                    "description": "Configure DNS TXT record for ACME validation",
+                    "endpoint": "https://api.godaddy.com/v1/agents/550e8400-e29b-41d4-a716-446655440000/verify-acme"
+                  }
+                ],
+                "status": "PENDING_VALIDATION"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/RegistrationPending"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "409": {
+            "description": "Agent ID or ANSName already exists",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid registration request",
+            "examples": {
+              "application/json": {
+                "code": "VALIDATION_ERROR",
+                "details": {
+                  "field": "agentDisplayName",
+                  "reason": "Field is required but was not provided"
+                },
+                "message": "Invalid registration request: agentDisplayName is required",
+                "status": "ERROR"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Registration"
+        ],
+        "description": "Registers a new agent with the Agent Name Service. Supports three registration flows:\n1. GoDaddy domains with CSRs (synchronous) - Returns 202 immediately with wait instruction\n2. External domains with CSRs (async ACME) or BYOC - Returns 202 with validation requirements\n   Note: BYOC is permitted for server certificates only. Identity certificates are ALWAYS issued by the RA.\n\nThe Registration Authority (RA) validates the agent's identity and submitted\ninformation, then interacts with the CA to issue certificates or validates\nprovided server certificates.\n",
+        "operationId": "registerAgent",
+        "summary": "Register a new agent with the ANS"
+      }
+    },
+    "/v1/agents/resolution": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AgentCapabilityRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent endpoint found",
+            "examples": {
+              "application/json": {
+                "ansName": "ans://v1.0.0.myagent.example.com",
+                "links": [
+                  {
+                    "href": "https://api.godaddy.com/v1/agents/550e8400-e29b-41d4-a716-446655440000",
+                    "rel": "agent-details"
+                  },
+                  {
+                    "href": "https://myagent.example.com/api/v1",
+                    "rel": "agent-endpoint"
+                  }
+                ]
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/AgentCapabilityResponse"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid resolution request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Resolution"
+        ],
+        "description": "Resolves an ANSName to an actionable endpoint reference. The query includes\nthe ANSName of the target agent and can optionally incorporate capability\nfilters to refine the search. The ANS service queries the Agent Registry,\nwhich returns a digitally signed endpoint record if found.\n",
+        "operationId": "resolveANSName",
+        "summary": "Resolve an ANSName to an endpoint"
+      }
+    },
+    "/v1/agents/{agentId}": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent details retrieved successfully",
+            "schema": {
+              "$ref": "#/definitions/AgentDetails"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Registration"
+        ],
+        "description": "Retrieves detailed information about a registered agent",
+        "operationId": "getAgent",
+        "summary": "Get agent details"
+      }
+    },
+    "/v1/agents/{agentId}/revoke": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Agent revocation request",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AgentRevocationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent certificate revoked successfully",
+            "schema": {
+              "$ref": "#/definitions/AgentRevocationResponse"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid revocation request (semantic validation failure). Common scenarios: Agent is in DEPRECATED, REVOKED, or EXPIRED state (only ACTIVE or PENDING can be revoked); Attempting to use SUPERSEDED reason (reserved for internal deprecation flow); Agent is in PENDING_VALIDATION state (will automatically expire if verification not completed)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Revocation"
+        ],
+        "description": "Revokes an active agent or cancels a pending registration.\n\nFor ACTIVE agents: Revokes the agent due to key compromise, decommissioning,\nor other security reasons. The certificate is added to the Certificate\nRevocation List (CRL) and the agent's entry in the registry is flagged.\n\nFor PENDING registrations (PENDING_CERTS or PENDING_DNS status): Cancels\nthe registration attempt after domain validation has been completed. This\nwill cancel any pending certificate issuance jobs and revoke any already-issued\ncertificates.\n\nNote: Registrations in PENDING_VALIDATION status (pre-ACME verification)\nare not cancellable via this API and will automatically expire if the\nACME verification is not completed within specified timeframe.\n",
+        "operationId": "revokeAgent",
+        "summary": "Revoke an active agent or cancel a pending registration"
+      }
+    },
+    "/v1/agents/{agentId}/verify-acme": {
+      "post": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Validation successful, certificates pending",
+            "schema": {
+              "$ref": "#/definitions/AgentStatus"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Validation failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Validation"
+        ],
+        "description": "Initiates validation of domain control. The AHP calls this after placing\nthe ACME challenge token at the specified location (DNS or HTTP).\n\nThe RA validates domain control, which is required before issuing both\nserver and identity certificates. A single domain validation is used\nfor both certificates.\n\nThe RA will automatically determine which validation method to use based\non the registration configuration and what is discoverable.\n",
+        "operationId": "validateRegistration",
+        "summary": "Trigger ACME validation"
+      }
+    },
+    "/v1/agents/{agentId}/verify-dns": {
+      "post": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "DNS verified, registration active",
+            "schema": {
+              "$ref": "#/definitions/AgentStatus"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "DNS records not found or incorrect",
+            "schema": {
+              "$ref": "#/definitions/DnsVerificationError"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Validation"
+        ],
+        "description": "Verifies that all required DNS records have been configured correctly.\nThe RA knows which records are required based on the registration\nand will check for all four required records (HTTPS, TLSA, _ans, _ra-badge).\nThis is the final step for external domain registration.\n",
+        "operationId": "verifyDnsRecords",
+        "summary": "Verify DNS records configured"
+      }
+    },
+    "/v1/agents/{agentId}/certificates/identity": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Identity certificate(s) retrieved successfully",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/CertificateResponse"
+              },
+              "type": "array"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent or certificate not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Retrieves all identity certificates for the specified agent",
+        "operationId": "getAgentIdentityCertificateByAgentId",
+        "summary": "Get agent's identity certificates"
+      },
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "CSR submission request",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CsrSubmissionRequest"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "CSR accepted for processing",
+            "schema": {
+              "$ref": "#/definitions/CsrSubmissionResponse"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid CSR request (semantic validation failure)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Submits a Certificate Signing Request (CSR) for the agent's identity certificate.\nThe response contains a \"csrId\", that is going to match the same field from CertificateResponse.\n",
+        "operationId": "submitAgentIdentityCsrByAgentId",
+        "summary": "Submit identity certificate CSR"
+      }
+    },
+    "/v1/agents/{agentId}/certificates/server": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server certificate(s) retrieved successfully",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/CertificateResponse"
+              },
+              "type": "array"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent or certificate not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Retrieves all TLS server certificates for the specified agent",
+        "operationId": "getAgentServerCertificateByAgentId",
+        "summary": "Get agent's server certificates"
+      }
+    },
+    "/v1/agents/{agentId}/certificates/server/renewal": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Renewal request (CSR or BYOC)",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ServerCertificateRenewal"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Renewal request accepted. Returns ACME challenges for domain validation; the caller must complete verification via POST verify-acme. For the CSR path, the response also includes a csrId for tracking.\n",
+            "schema": {
+              "$ref": "#/definitions/RenewalSubmission"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Agent not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "409": {
+            "description": "Pending renewal already exists for this agent",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Validation failed:\n- Agent not ACTIVE\n- Neither serverCsrPEM nor serverCertificatePEM provided\n- Both serverCsrPEM and serverCertificatePEM provided\n- CSR validation failed (SAN/CN mismatch)\n- BYOC cert validation failed (expired, SAN/CN mismatch)\n- serverCertificateChainPEM provided without serverCertificatePEM\n",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Initiates server certificate renewal. Returns ACME challenges; the caller must verify domain control via POST verify-acme.\n\nSupports two paths:\n- CSR path: RA issues a new certificate.\n- BYOC path: Client provides a certificate; RA validates and stores it.\n\nOnly one pending renewal is allowed per agent (409 if one already exists).\n",
+        "operationId": "submitServerCertificateRenewal",
+        "summary": "Submit server certificate renewal request"
+      },
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Renewal found",
+            "schema": {
+              "$ref": "#/definitions/RenewalStatus"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "No renewal exists for this agent (never submitted, or previously cancelled/deleted)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Returns current renewal status if one exists.\nUsed for:\n- Checking if ACME verification is complete\n- Polling for certificate issuance (CSR path)\n- Retrieving challenges if client lost the POST response\n- Getting TLSA record after completion\n",
+        "operationId": "getServerCertificateRenewalStatus",
+        "summary": "Get pending renewal status"
+      },
+      "delete": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Pending renewal successfully deleted"
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "No pending renewal to delete",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Cannot delete (renewal already completed)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Cancels the pending server certificate renewal for this agent.\n\nUse cases:\n- Client submitted incorrect CSR and wants to retry\n- Client wants to switch from CSR path to BYOC path (or vice versa)\n- Client no longer wishes to complete the renewal\n\nSide effects:\n- If renewal type is SERVER_CSR, marks the associated CSR as REJECTED\n- Removes pending renewal from database\n- Client can immediately submit a new renewal request\n",
+        "operationId": "cancelServerCertificateRenewal",
+        "summary": "Cancel pending renewal"
+      }
+    },
+    "/v1/agents/{agentId}/certificates/server/renewal/verify-acme": {
+      "post": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "BYOC renewal completed synchronously.\nTLSA record returned for DNS update.\n",
+            "schema": {
+              "$ref": "#/definitions/RenewalVerification"
+            }
+          },
+          "202": {
+            "description": "CSR renewal validation succeeded.\nCertificate issuance in progress (poll GET /certificates/server).\n",
+            "schema": {
+              "$ref": "#/definitions/RenewalVerification"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "No pending renewal found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Validation failed:\n- No pending renewal found\n- Renewal expired (>7 days old)\n- ACME challenges not found in DNS/HTTP\n- Agent not ACTIVE\n",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Triggers ACME validation for a pending server certificate renewal.\n\nVerifies:\n- DNS-01 challenge (TXT record at _acme-challenge.{agentHost})\n- HTTP-01 challenge (file at /.well-known/acme-challenge/{token})\n\nResponse depends on renewal type:\n- SERVER_CSR: Returns 202 (asynchronous certificate issuance).\n- SERVER_BYOC: Returns 200 (certificate stored; TLSA record ready for DNS update).\n",
+        "operationId": "verifyAcmeChallenges",
+        "summary": "Verify ACME challenges for pending server cert renewal"
+      }
+    },
+    "/v1/agents/{agentId}/csrs/{csrId}/status": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "description": "Unique identifier of the agent (UUID format)",
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Unique identifier of the CSR",
+            "format": "uuid",
+            "in": "path",
+            "name": "csrId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSR status retrieved successfully",
+            "schema": {
+              "$ref": "#/definitions/CsrStatusResponse"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "CSR not found or does not belong to this agent",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid request parameters (semantic validation failure)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Certificate Management"
+        ],
+        "description": "Retrieves the current status of a Certificate Signing Request (CSR).\nThis endpoint allows clients to check if a CSR has been signed, is still pending,\nor has been rejected. The failureReason field provides additional context when\na CSR is rejected.\n",
+        "operationId": "getAgentCsrStatusByAgentId",
+        "summary": "Get CSR status"
+      }
+    },
+    "/v1/agents/events": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "description": "Unique identifier for request tracking between services (UUID V1 as Base58)",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "providerId",
+            "in": "query",
+            "description": "Optional provider identifier. If omitted, global mode is used and the API returns events for all providers from the primary global stream. When provided, results are filtered to only events associated with that provider.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "lastLogId",
+            "in": "query",
+            "description": "Optional log id for the last viewed event from a previous request. If not provided, the API returns the first page of results from the start of the event stream. Events are only stored for 30 days.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of events to return (1-200, default 100)",
+            "required": false,
+            "type": "integer",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 200
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "schema": {
+              "$ref": "#/definitions/EventPageResponse"
+            }
+          },
+          "400": {
+            "description": "Malformed request syntax (invalid JSON, encoding issues)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "403": {
+            "description": "Authorization failed",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Invalid request parameters (invalid cursor, out-of-range limit, invalid providerId)",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests - throttled",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "tags": [
+          "Events"
+        ],
+        "description": "Returns a paginated, strictly ordered list of ANS events. When providerId is omitted, the API returns events for all providers; when providerId is provided, only events associated with that provider are returned. Pagination is driven by an opaque cursor token returned in each response.",
+        "operationId": "getAgentEvents",
+        "summary": "Retrieve ANS agent events"
+      }
+    }
+  },
+  "definitions": {
+    "AgentCapabilityRequest": {
+      "description": "ANSName resolution request",
+      "properties": {
+        "agentHost": {
+          "description": "Target agent host domain",
+          "example": "myagent.example.com",
+          "maxLength": 253,
+          "type": "string"
+        },
+        "version": {
+          "description": "A Semantic Version range, which is defined to match a set of allowable versions for a software package, following the rules of Semantic Versioning (SemVer). It uses specific operators and formats to express dependencies, - like ^1.2.3 (allowing compatible updates within major version 1) - or ~1.2.3 (allowing compatible patch updates). - wildcard '*' or empty string '' means any version can be matched,   it will resolve to the latest version available.",
+          "example": "1.0.0",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agentHost",
+        "version"
+      ],
+      "type": "object"
+    },
+    "AgentCapabilityResponse": {
+      "properties": {
+        "ansName": {
+          "description": "Agent's ANS Name in format ans://{version}.{agentHost}",
+          "example": "ans://v1.0.0.myagent.example.com",
+          "type": "string"
+        },
+        "links": {
+          "description": "HATEOAS links for related operations",
+          "items": {
+            "$ref": "#/definitions/Link"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ansName",
+        "links"
+      ],
+      "type": "object"
+    },
+    "AgentDetails": {
+      "example": {
+        "agentId": "550e8400-e29b-41d4-a716-446655440000",
+        "agentDisplayName": "Sentiment Analyzer",
+        "agentDescription": "An agent that analyzes sentiment in text",
+        "agentHost": "myagent.example.com",
+        "ansName": "ans://v1.0.0.myagent.example.com",
+        "version": "1.0.0",
+        "agentStatus": "ACTIVE",
+        "endpoints": [
+          {
+            "agentUrl": "https://myagent.example.com/mcp",
+            "protocol": "MCP",
+            "transports": [
+              "STREAMABLE-HTTP"
+            ],
+            "functions": [
+              {
+                "id": "analyze_sentiment",
+                "name": "Analyze Sentiment",
+                "tags": [
+                  "nlp",
+                  "sentiment"
+                ]
+              }
+            ]
+          },
+          {
+            "agentUrl": "https://myagent.example.com/a2a",
+            "metaDataUrl": "https://myagent.example.com/.well-known/agent-card.json",
+            "protocol": "A2A",
+            "transports": [
+              "JSON-RPC"
+            ]
+          },
+          {
+            "agentUrl": "https://myagent.example.com/api/v1",
+            "protocol": "HTTP-API",
+            "transports": [
+              "REST"
+            ],
+            "documentationUrl": "https://docs.myagent.example.com/api"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://api.godaddy.com/v1/agents/550e8400-e29b-41d4-a716-446655440000",
+            "rel": "self"
+          }
+        ]
+      },
+      "properties": {
+        "agentDescription": {
+          "description": "Description of the agent",
+          "example": "An agent that analyzes sentiment in text",
+          "maxLength": 150,
+          "type": "string"
+        },
+        "agentHost": {
+          "description": "The agent's hosting domain",
+          "example": "myagent.example.com",
+          "maxLength": 253,
+          "type": "string"
+        },
+        "agentId": {
+          "description": "Unique identifier of the agent",
+          "type": "string"
+        },
+        "agentDisplayName": {
+          "description": "Human-readable display name for the agent",
+          "example": "Sentiment Analyzer",
+          "maxLength": 64,
+          "type": "string"
+        },
+        "agentStatus": {
+          "$ref": "#/definitions/AgentLifecycleStatus"
+        },
+        "ansName": {
+          "description": "Fully qualified ANS name in format ans://{version}.{agentHost}",
+          "example": "ans://v1.0.0.myagent.example.com",
+          "type": "string"
+        },
+        "endpoints": {
+          "type": "array",
+          "description": "Array of agent endpoints with protocol-specific configuration",
+          "items": {
+            "$ref": "#/definitions/AgentEndpoint"
+          },
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "lastRenewalTimestamp": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "links": {
+          "description": "HATEOAS links for related operations",
+          "items": {
+            "$ref": "#/definitions/Link"
+          },
+          "type": "array"
+        },
+        "registrationTimestamp": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "version": {
+          "example": "1.0.0",
+          "type": "string"
+        },
+        "registrationPending": {
+          "$ref": "#/definitions/RegistrationPending",
+          "description": "Present when agent registration is in progress"
+        }
+      },
+      "required": [
+        "agentId",
+        "agentStatus",
+        "ansName",
+        "agentHost",
+        "links",
+        "version",
+        "endpoints"
+      ],
+      "type": "object"
+    },
+    "AgentRegistrationRequest": {
+      "description": "Registration request",
+      "properties": {
+        "agentDescription": {
+          "description": "Description of the agent",
+          "example": "An AI agent that translates documents",
+          "maxLength": 150,
+          "type": "string"
+        },
+        "agentDisplayName": {
+          "description": "Human-readable display name for the agent",
+          "example": "Sentiment Analyzer",
+          "maxLength": 64,
+          "type": "string"
+        },
+        "agentHost": {
+          "description": "The fully qualified domain name (FQDN) where the agent is hosted",
+          "example": "myagent.example.com",
+          "maxLength": 253,
+          "type": "string"
+        },
+        "endpoints": {
+          "type": "array",
+          "description": "Array of agent endpoints with protocol-specific configuration",
+          "items": {
+            "$ref": "#/definitions/AgentEndpoint"
+          },
+          "minItems": 1
+        },
+        "identityCsrPEM": {
+          "description": "Base64 encoded PEM certificate signing request (CSR).",
+          "type": "string"
+        },
+        "serverCertificateChainPEM": {
+          "description": "Optional - Base64 encoded PEMs of cert-chain of a server certificate. When this field is present, serverCertificatePEM must be specified. Both fields are used when client chooses BYOC for server certificate.",
+          "type": "string"
+        },
+        "serverCertificatePEM": {
+          "description": "Base64 encoded PEM server certificate. Required when BYOC is used for server certificate.",
+          "type": "string"
+        },
+        "serverCsrPEM": {
+          "description": "Base64 encoded PEM certificate signing request (CSR). Required when not using BYOC",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic Versioning format (major.minor.patch)",
+          "example": "1.2.0",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agentDisplayName",
+        "identityCsrPEM",
+        "version",
+        "agentHost",
+        "endpoints"
+      ],
+      "type": "object"
+    },
+    "AgentRevocationRequest": {
+      "description": "Agent revocation request",
+      "properties": {
+        "reason": {
+          "description": "Reason for revocation",
+          "enum": [
+            "KEY_COMPROMISE",
+            "CESSATION_OF_OPERATION",
+            "AFFILIATION_CHANGED",
+            "SUPERSEDED",
+            "CERTIFICATE_HOLD",
+            "PRIVILEGE_WITHDRAWN",
+            "AA_COMPROMISE"
+          ],
+          "type": "string"
+        },
+        "comments": {
+          "description": "Additional comments about revocation",
+          "maxLength": 200,
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "type": "object"
+    },
+    "AgentRevocationResponse": {
+      "description": "Agent revocation response",
+      "properties": {
+        "agentId": {
+          "description": "The agent that was revoked",
+          "format": "uuid",
+          "type": "string"
+        },
+        "ansName": {
+          "description": "The ANS name that was revoked",
+          "example": "ans://v1.0.0.myagent.example.com",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/AgentLifecycleStatus"
+        },
+        "revokedAt": {
+          "description": "When the revocation occurred",
+          "format": "date-time",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Reason for revocation",
+          "enum": [
+            "KEY_COMPROMISE",
+            "CESSATION_OF_OPERATION",
+            "AFFILIATION_CHANGED",
+            "SUPERSEDED",
+            "CERTIFICATE_HOLD",
+            "PRIVILEGE_WITHDRAWN",
+            "AA_COMPROMISE"
+          ],
+          "type": "string"
+        },
+        "links": {
+          "description": "HATEOAS links for related operations",
+          "items": {
+            "$ref": "#/definitions/Link"
+          },
+          "type": "array"
+        },
+        "dnsRecordsToRemove": {
+          "description": "DNS records that should be removed by the AHP following revocation. Includes records like _ra-badge, _ans, TLSA, and HTTPS service binding records that were provisioned during registration.",
+          "items": {
+            "$ref": "#/definitions/DnsRecord"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "agentId",
+        "ansName",
+        "status",
+        "revokedAt",
+        "reason",
+        "links"
+      ],
+      "type": "object"
+    },
+    "AgentSearchResponse": {
+      "properties": {
+        "agents": {
+          "description": "List of matching agents",
+          "items": {
+            "$ref": "#/definitions/AgentSearchResponseAgentsInner"
+          },
+          "type": "array"
+        },
+        "hasMore": {
+          "description": "Whether there are more results available",
+          "example": false,
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "Maximum number of results requested",
+          "format": "int32",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Number of results skipped for pagination",
+          "format": "int32",
+          "type": "integer"
+        },
+        "returnedCount": {
+          "description": "Number of agents returned in this response",
+          "format": "int32",
+          "type": "integer"
+        },
+        "searchCriteria": {
+          "$ref": "#/definitions/AgentSearchResponseSearchCriteria"
+        },
+        "totalCount": {
+          "description": "Total number of matching agents (across all pages)",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "agents",
+        "hasMore",
+        "limit",
+        "offset",
+        "returnedCount",
+        "totalCount"
+      ],
+      "type": "object"
+    },
+    "AgentSearchResponseAgentsInner": {
+      "description": "List of matching agents",
+      "properties": {
+        "agentDescription": {
+          "description": "Description of the agent",
+          "example": "An agent that analyzes sentiment in text",
+          "type": "string"
+        },
+        "agentHost": {
+          "description": "The agent's hosting domain",
+          "example": "myagent.example.com",
+          "type": "string"
+        },
+        "agentDisplayName": {
+          "description": "Human-readable display name for the agent",
+          "example": "Sentiment Analyzer",
+          "type": "string"
+        },
+        "ansName": {
+          "description": "Full ANS name of the agent in format ans://{version}.{agentHost}",
+          "example": "ans://v1.0.0.myagent.example.com",
+          "type": "string"
+        },
+        "agentId": {
+          "description": "Unique identifier of the agent",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
+          "type": "string"
+        },
+        "endpoints": {
+          "description": "Array of agent endpoints with protocol-specific configuration",
+          "items": {
+            "$ref": "#/definitions/AgentEndpoint"
+          },
+          "type": "array"
+        },
+        "links": {
+          "description": "HATEOAS links for related operations",
+          "items": {
+            "$ref": "#/definitions/Link"
+          },
+          "type": "array"
+        },
+        "registrationTimestamp": {
+          "description": "When the agent was registered",
+          "format": "date-time",
+          "type": "string"
+        },
+        "ttl": {
+          "description": "Time-to-live in seconds",
+          "format": "int32",
+          "type": "integer"
+        },
+        "version": {
+          "description": "Agent version",
+          "example": "1.0.0",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agentDisplayName",
+        "agentId",
+        "ansName",
+        "agentHost",
+        "endpoints",
+        "links",
+        "version"
+      ],
+      "type": "object"
+    },
+    "AgentSearchResponseSearchCriteria": {
+      "properties": {
+        "agentHost": {
+          "description": "Agent host domain used for search",
+          "example": "myagent.example.com",
+          "type": "string"
+        },
+        "agentDisplayName": {
+          "description": "Agent display name used for search",
+          "example": "Sentiment Analyzer",
+          "type": "string"
+        },
+        "protocol": {
+          "$ref": "#/definitions/Protocol"
+        },
+        "version": {
+          "description": "Version used for search",
+          "example": "^1.0.0",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AgentStatus": {
+      "description": "Response containing Status information",
+      "properties": {
+        "completedSteps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "expiresAt": {
+          "description": "Registration attempt expiry",
+          "format": "date-time",
+          "type": "string"
+        },
+        "pendingSteps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phase": {
+          "enum": [
+            "INITIALIZATION",
+            "DOMAIN_VALIDATION",
+            "CERTIFICATE_ISSUANCE",
+            "DNS_PROVISIONING",
+            "COMPLETED"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/AgentLifecycleStatus"
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CertificateResponse": {
+      "properties": {
+        "certificateIssuer": {
+          "description": "Certificate issuer distinguished name",
+          "example": "CN=Agent Name Service CA,O=GoDaddy,C=US",
+          "type": "string",
+          "x-nullable": true
+        },
+        "certificatePEM": {
+          "description": "Base64 encoded PEM certificate",
+          "example": "-----BEGIN CERTIFICATE-----\nCERT DATA\n...truncated...\n-----END CERTIFICATE-----",
+          "type": "string"
+        },
+        "certificatePublicKeyAlgorithm": {
+          "description": "Public key algorithm used in the certificate",
+          "example": "RSA",
+          "type": "string",
+          "x-nullable": true
+        },
+        "certificateSerialNumber": {
+          "description": "Certificate serial number",
+          "example": "1234567890ABCDEF",
+          "type": "string",
+          "x-nullable": true
+        },
+        "certificateSignatureAlgorithm": {
+          "description": "Signature algorithm used for the certificate",
+          "example": "SHA256withRSA",
+          "type": "string",
+          "x-nullable": true
+        },
+        "certificateSubject": {
+          "description": "Certificate subject distinguished name with ANS name as Subject Alternative Name (SAN) URI",
+          "example": "CN=myagent.example.com,O=Example Corp,C=US,SAN:URI:ans://v1.0.0.myagent.example.com",
+          "type": "string",
+          "x-nullable": true
+        },
+        "certificateValidFrom": {
+          "description": "Certificate validity start date",
+          "format": "date-time",
+          "type": "string"
+        },
+        "certificateValidTo": {
+          "description": "Certificate validity end date",
+          "format": "date-time",
+          "type": "string"
+        },
+        "chainPEM": {
+          "description": "Base64 encoded PEM certificate chain (intermediate and root certificates)",
+          "type": "string",
+          "x-nullable": true
+        },
+        "csrId": {
+          "description": "Unique identifier for the CSR that generated this certificate",
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "certificatePEM",
+        "certificateValidFrom",
+        "certificateValidTo",
+        "csrId"
+      ],
+      "type": "object"
+    },
+    "CsrStatusResponse": {
+      "description": "Status information for a Certificate Signing Request",
+      "properties": {
+        "csrId": {
+          "description": "Unique identifier of the CSR",
+          "format": "uuid",
+          "type": "string"
+        },
+        "failureReason": {
+          "description": "Reason for rejection (only present when status=REJECTED)",
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "description": "Current status of the CSR",
+          "enum": [
+            "PENDING",
+            "SIGNED",
+            "REJECTED"
+          ],
+          "type": "string"
+        },
+        "submittedAt": {
+          "description": "When the CSR was submitted",
+          "format": "date-time",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type of certificate requested",
+          "enum": [
+            "SERVER",
+            "IDENTITY"
+          ],
+          "type": "string"
+        },
+        "updatedAt": {
+          "description": "When the status was last updated",
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csrId",
+        "type",
+        "status",
+        "submittedAt",
+        "updatedAt"
+      ],
+      "type": "object"
+    },
+    "CsrSubmissionRequest": {
+      "description": "Request to submit a Certificate Signing Request",
+      "properties": {
+        "csrPEM": {
+          "description": "Base64 encoded PEM Certificate Signing Request",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csrPEM"
+      ],
+      "type": "object"
+    },
+    "CsrSubmissionResponse": {
+      "description": "Response to a CSR submission request",
+      "properties": {
+        "csrId": {
+          "description": "Unique identifier assigned to the submitted CSR",
+          "format": "uuid",
+          "type": "string"
+        },
+        "message": {
+          "description": "Additional information about the submission",
+          "type": "string"
+        }
+      },
+      "required": [
+        "csrId"
+      ],
+      "type": "object"
+    },
+    "ServerCertificateRenewal": {
+      "description": "Request to renew server certificate (CSR or BYOC path). Exactly one of serverCsrPEM or serverCertificatePEM must be provided; they are mutually exclusive. serverCertificateChainPEM is only valid when serverCertificatePEM is provided.",
+      "type": "object",
+      "properties": {
+        "serverCsrPEM": {
+          "description": "PEM-encoded CSR for RA to issue new certificate. Mutually exclusive with serverCertificatePEM.",
+          "type": "string"
+        },
+        "serverCertificatePEM": {
+          "description": "PEM-encoded BYOC server certificate. Mutually exclusive with serverCsrPEM.",
+          "type": "string"
+        },
+        "serverCertificateChainPEM": {
+          "description": "Optional PEM-encoded certificate chain for BYOC. Only valid when serverCertificatePEM is provided.",
+          "type": "string"
+        }
+      }
+    },
+    "RenewalSubmission": {
+      "description": "Response to renewal submission (context-aware based on agent type)",
+      "type": "object",
+      "properties": {
+        "renewalType": {
+          "description": "Type of renewal initiated",
+          "enum": [
+            "SERVER_CSR",
+            "SERVER_BYOC"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "description": "PENDING_VALIDATION: ACME verification required before certificate issuance. ISSUING_CERTIFICATE: Certificate issuance in progress.",
+          "enum": [
+            "PENDING_VALIDATION",
+            "ISSUING_CERTIFICATE"
+          ],
+          "type": "string"
+        },
+        "csrId": {
+          "description": "CSR identifier for tracking (SERVER_CSR path only). Null for BYOC path.",
+          "format": "uuid",
+          "type": "string",
+          "x-nullable": true
+        },
+        "challenges": {
+          "description": "ACME challenges for domain control validation. Present when status is PENDING_VALIDATION.",
+          "type": "object",
+          "x-nullable": true,
+          "properties": {
+            "dns01": {
+              "$ref": "#/definitions/ChallengeInfo"
+            },
+            "http01": {
+              "$ref": "#/definitions/ChallengeInfo"
+            }
+          }
+        },
+        "expiresAt": {
+          "description": "When this renewal request expires (7 days from submission)",
+          "format": "date-time",
+          "type": "string"
+        },
+        "nextStep": {
+          "$ref": "#/definitions/NextStep"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/Link"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "renewalType",
+        "status",
+        "expiresAt",
+        "nextStep"
+      ]
+    },
+    "RenewalStatus": {
+      "description": "Current status of pending renewal with conditional fields",
+      "type": "object",
+      "properties": {
+        "renewalType": {
+          "description": "Type of renewal (CSR or BYOC)",
+          "enum": [
+            "SERVER_CSR",
+            "SERVER_BYOC"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "description": "Current renewal status",
+          "enum": [
+            "PENDING_VALIDATION",
+            "ISSUING_CERTIFICATE",
+            "COMPLETED",
+            "FAILED",
+            "EXPIRED"
+          ],
+          "type": "string"
+        },
+        "csrId": {
+          "description": "CSR identifier (present only for SERVER_CSR renewals). Null for SERVER_BYOC renewals.",
+          "format": "uuid",
+          "type": "string",
+          "x-nullable": true
+        },
+        "challenges": {
+          "description": "ACME challenges for domain validation. Present when status is PENDING_VALIDATION; null otherwise.",
+          "type": "object",
+          "x-nullable": true,
+          "properties": {
+            "dns01": {
+              "$ref": "#/definitions/ChallengeInfo"
+            },
+            "http01": {
+              "$ref": "#/definitions/ChallengeInfo"
+            }
+          }
+        },
+        "tlsaDnsRecord": {
+          "$ref": "#/definitions/DnsRecord",
+          "x-nullable": true
+        },
+        "failureReason": {
+          "description": "Error message explaining why the renewal failed. Present when status is FAILED; null otherwise.",
+          "type": "string",
+          "x-nullable": true
+        },
+        "expiresAt": {
+          "description": "When this renewal request expires",
+          "format": "date-time",
+          "type": "string"
+        },
+        "nextStep": {
+          "$ref": "#/definitions/NextStep"
+        }
+      },
+      "required": [
+        "renewalType",
+        "status",
+        "expiresAt",
+        "nextStep"
+      ]
+    },
+    "RenewalVerification": {
+      "description": "Response after ACME verification attempt",
+      "type": "object",
+      "properties": {
+        "status": {
+          "description": "VERIFIED: CSR path - async cert issuance started. COMPLETED: BYOC path - cert stored, TLSA record ready.",
+          "enum": [
+            "VERIFIED",
+            "ISSUING_CERTIFICATE",
+            "COMPLETED"
+          ],
+          "type": "string"
+        },
+        "csrId": {
+          "description": "CSR identifier (present only for SERVER_CSR renewals)",
+          "format": "uuid",
+          "type": "string",
+          "x-nullable": true
+        },
+        "tlsaDnsRecord": {
+          "$ref": "#/definitions/DnsRecord",
+          "x-nullable": true
+        },
+        "nextStep": {
+          "$ref": "#/definitions/NextStep"
+        }
+      },
+      "required": [
+        "status",
+        "nextStep"
+      ]
+    },
+    "ChallengeInfo": {
+      "description": "ACME challenge information",
+      "properties": {
+        "dnsRecord": {
+          "properties": {
+            "name": {
+              "example": "_acme-challenge.agent.example.com",
+              "type": "string"
+            },
+            "type": {
+              "example": "TXT",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "httpPath": {
+          "example": "/.well-known/acme-challenge/xyz123",
+          "type": "string"
+        },
+        "keyAuthorization": {
+          "description": "Key authorization string",
+          "type": "string"
+        },
+        "token": {
+          "description": "Challenge token",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "DNS_01",
+            "HTTP_01"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DnsRecord": {
+      "properties": {
+        "name": {
+          "description": "Full DNS record name",
+          "type": "string"
+        },
+        "priority": {
+          "description": "For HTTPS records",
+          "type": "integer"
+        },
+        "purpose": {
+          "description": "Purpose of this DNS record",
+          "enum": [
+            "DISCOVERY",
+            "TRUST",
+            "CERTIFICATE_BINDING",
+            "BADGE"
+          ],
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "description": "Whether this record is required",
+          "type": "boolean"
+        },
+        "ttl": {
+          "default": 3600,
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "HTTPS",
+            "TLSA",
+            "TXT"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Record value to set",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "value"
+      ],
+      "type": "object"
+    },
+    "DnsVerificationError": {
+      "properties": {
+        "incorrectRecords": {
+          "items": {
+            "properties": {
+              "expected": {
+                "type": "string"
+              },
+              "found": {
+                "type": "string"
+              },
+              "record": {
+                "$ref": "#/definitions/DnsRecord"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "missingRecords": {
+          "items": {
+            "$ref": "#/definitions/DnsRecord"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "ERROR"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ErrorResponse": {
+      "properties": {
+        "code": {
+          "description": "Application-specific error code for client-side error handling",
+          "type": "string",
+          "x-error-code": true
+        },
+        "details": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "message": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ERROR"
+          ],
+          "example": "ERROR",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "status"
+      ],
+      "type": "object"
+    },
+    "EventItem": {
+      "description": "Individual ANS event containing agent details and event metadata",
+      "properties": {
+        "logId": {
+          "description": "Unique identifier for this event in the stream",
+          "example": "019a7a52-e5bf-7b5b-b048-d0b78f4b4c5f",
+          "type": "string"
+        },
+        "eventType": {
+          "description": "Type of ANS event",
+          "enum": [
+            "AGENT_DEPRECATED",
+            "AGENT_REGISTERED",
+            "AGENT_REVOKED",
+            "AGENT_RENEWED"
+          ],
+          "example": "AGENT_REGISTERED",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "Timestamp when the event was created",
+          "example": "2025-01-08T12:30:00Z",
+          "format": "date-time",
+          "type": "string"
+        },
+        "expiresAt": {
+          "description": "When the agent's registration expires (if applicable)",
+          "example": "2026-01-08T12:30:00Z",
+          "format": "date-time",
+          "type": "string"
+        },
+        "agentId": {
+          "description": "Unique identifier of the agent",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
+          "type": "string"
+        },
+        "ansName": {
+          "description": "Fully qualified ANS name in format ans://{version}.{agentHost}",
+          "example": "ans://v1.0.0.myagent.example.com",
+          "type": "string"
+        },
+        "agentHost": {
+          "description": "The agent's hosting domain",
+          "example": "myagent.example.com",
+          "maxLength": 253,
+          "type": "string"
+        },
+        "agentDisplayName": {
+          "description": "Human-readable display name for the agent",
+          "example": "Sentiment Analyzer",
+          "maxLength": 64,
+          "type": "string"
+        },
+        "agentDescription": {
+          "description": "Description of the agent",
+          "example": "An agent that analyzes sentiment in text",
+          "maxLength": 150,
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic version of the agent",
+          "example": "1.0.0",
+          "type": "string"
+        },
+        "providerId": {
+          "description": "The provider identifier associated with the agent (if any)",
+          "example": "PC_1234567890",
+          "type": "string"
+        },
+        "endpoints": {
+          "description": "Array of agent endpoints with protocol-specific configuration",
+          "items": {
+            "$ref": "#/definitions/AgentEndpoint"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "logId",
+        "eventType",
+        "createdAt",
+        "agentId",
+        "ansName",
+        "agentHost",
+        "version"
+      ],
+      "type": "object"
+    },
+    "EventPageResponse": {
+      "description": "Paginated response containing ANS events",
+      "properties": {
+        "items": {
+          "description": "Array of event items",
+          "items": {
+            "$ref": "#/definitions/EventItem"
+          },
+          "type": "array"
+        },
+        "lastLogId": {
+          "description": "The log ID of the last event in this page. Use this value as the lastLogId parameter in the next request to retrieve the subsequent page of events. Omitted when there are no more results.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "Link": {
+      "description": "HATEOAS links for related operations",
+      "properties": {
+        "href": {
+          "description": "Link URL",
+          "example": "https://api.godaddy.com/v1/agents/550e8400-e29b-41d4-a716-446655440000",
+          "format": "uri",
+          "type": "string"
+        },
+        "rel": {
+          "description": "Link relation type",
+          "example": "agent-details",
+          "type": "string"
+        }
+      },
+      "required": [
+        "href",
+        "rel"
+      ],
+      "type": "object"
+    },
+    "NextStep": {
+      "properties": {
+        "action": {
+          "enum": [
+            "CONFIGURE_DNS",
+            "CONFIGURE_HTTP",
+            "VERIFY_DNS",
+            "VALIDATE_DOMAIN",
+            "WAIT"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "endpoint": {
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Protocol": {
+      "description": "Communication Protocol used by agents",
+      "enum": [
+        "A2A",
+        "MCP",
+        "HTTP-API"
+      ],
+      "example": "A2A",
+      "type": "string"
+    },
+    "RegistrationPending": {
+      "description": "Response for pending registration (external domains)",
+      "properties": {
+        "ansName": {
+          "description": "The ANS Name being registered in format ans://{version}.{agentHost}",
+          "example": "ans://v1.0.0.external-domain.com",
+          "type": "string"
+        },
+        "challenges": {
+          "description": "Challenge options for domain verification",
+          "items": {
+            "$ref": "#/definitions/ChallengeInfo"
+          },
+          "type": "array"
+        },
+        "dnsRecords": {
+          "description": "DNS records to be configured",
+          "items": {
+            "$ref": "#/definitions/DnsRecord"
+          },
+          "type": "array"
+        },
+        "expiresAt": {
+          "description": "When this registration attempt expires",
+          "format": "date-time",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/Link"
+          },
+          "type": "array"
+        },
+        "nextSteps": {
+          "description": "Required actions to continue registration",
+          "items": {
+            "$ref": "#/definitions/NextStep"
+          },
+          "type": "array"
+        },
+        "status": {
+          "description": "Current registration status",
+          "enum": [
+            "PENDING_VALIDATION",
+            "PENDING_CERTS",
+            "PENDING_DNS"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "ansName",
+        "nextSteps"
+      ],
+      "type": "object"
+    },
+    "AgentEndpoint": {
+      "description": "Agent endpoint configuration with protocol-specific details",
+      "example": {
+        "agentUrl": "https://myagent.example.com/mcp",
+        "metaDataUrl": "https://myagent.example.com/.well-known/mcp.json",
+        "documentationUrl": "https://docs.myagent.example.com",
+        "protocol": "MCP",
+        "transports": [
+          "STREAMABLE-HTTP"
+        ],
+        "functions": [
+          {
+            "id": "domain_suggest",
+            "name": "Domain Suggest",
+            "tags": [
+              "domain",
+              "suggestion",
+              "availability"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "agentUrl": {
+          "description": "The URL where the agent is hosted and accepts requests",
+          "example": "https://myagent.example.com/mcp",
+          "format": "uri",
+          "type": "string"
+        },
+        "metaDataUrl": {
+          "description": "URL for agent metadata (optional)",
+          "example": "https://myagent.example.com/.well-known/mcp.json",
+          "format": "uri",
+          "type": "string"
+        },
+        "documentationUrl": {
+          "description": "URL for agent documentation (optional)",
+          "example": "https://docs.myagent.example.com",
+          "format": "uri",
+          "type": "string"
+        },
+        "protocol": {
+          "description": "Communication protocol for this endpoint",
+          "enum": [
+            "A2A",
+            "MCP",
+            "HTTP-API"
+          ],
+          "example": "MCP",
+          "type": "string"
+        },
+        "functions": {
+          "description": "Array of functions provided by this endpoint. The meaning varies by protocol: for MCP these are tools (e.g., 'domain_suggest', 'file_search'), for A2A these are skills (e.g., 'translate_document', 'analyze_sentiment'), and for HTTP-API these are routes (e.g., 'GET /domains', 'POST /orders'). (optional)",
+          "items": {
+            "$ref": "#/definitions/AgentFunction"
+          },
+          "type": "array"
+        },
+        "transports": {
+          "description": "Supported transport mechanisms for the protocol (optional)",
+          "example": [
+            "STREAMABLE-HTTP"
+          ],
+          "items": {
+            "enum": [
+              "STREAMABLE-HTTP",
+              "SSE",
+              "JSON-RPC",
+              "GRPC",
+              "REST",
+              "HTTP"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "agentUrl",
+        "protocol"
+      ],
+      "type": "object"
+    },
+    "AgentFunction": {
+      "description": "Describes a function provided by an agent endpoint. The meaning varies by protocol: for MCP these are tools (e.g., 'domain_suggest', 'file_search'), for A2A these are skills (e.g., 'translate_document', 'analyze_sentiment'), and for HTTP-API these are routes (e.g., 'GET /domains', 'POST /orders').",
+      "properties": {
+        "id": {
+          "description": "Unique identifier for the function",
+          "example": "domain_suggest",
+          "maxLength": 64,
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable name for the function",
+          "example": "Domain Suggest",
+          "maxLength": 64,
+          "type": "string"
+        },
+        "tags": {
+          "description": "Tags for categorizing and discovering functions (max 5 tags, each up to 20 characters)",
+          "example": [
+            "domain",
+            "suggestion",
+            "availability"
+          ],
+          "items": {
+            "maxLength": 20,
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "AgentLifecycleStatus": {
+      "description": "Status of an agent in its registration and operational lifecycle",
+      "type": "string",
+      "enum": [
+        "PENDING_VALIDATION",
+        "PENDING_DNS",
+        "ACTIVE",
+        "FAILED",
+        "EXPIRED",
+        "REVOKED"
+      ]
+    }
+  },
+  "x-components": {},
+  "basePath": "",
+  "x-mcp": {
+    "transport": [
+      "stdio",
+      "http"
+    ],
+    "orchestration": "code",
+    "endpoint_tools": "hidden"
+  }
+}

@@ -1,0 +1,1175 @@
+[
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/assets/{token}",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 3,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/customertypeapi/v1/get-by-shopper-id/{id}",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/dccfabric/v2/customers/{uuid}/domains/get",
+    "query_keys": [],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/dccfabric/v2/customers/{uuid}/domains/getActionEligibility",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/gateway/v2/customers/{uuid}/productFamilies",
+    "query_keys": [
+      "excludes",
+      "includes"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/gateway/v2/customers/{uuid}/subscriptions",
+    "query_keys": [
+      "limit",
+      "marketId",
+      "offset",
+      "productFamilies"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/gateway/v2/customers/{uuid}/subscriptions-shim/entitlements",
+    "query_keys": [
+      "excludes",
+      "includes",
+      "limit",
+      "marketId",
+      "offset",
+      "productFamilies"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals",
+    "query_keys": [],
+    "resource_type": "Document",
+    "initiator_type": "other",
+    "status": 200,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/chunks/main-87facdcafd48f5fd.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/chunks/pages/_app-cdfe862af240305d.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/chunks/pages/myrenewals-7df7756b590d7190.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/chunks/vendors-5dc903ab38a326ca.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/chunks/webpack-193785675571d4b1.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/lUBqvurOUd4X4YqKfGb1u/_buildManifest.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewals/_next/static/lUBqvurOUd4X4YqKfGb1u/_ssgManifest.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/myrenewalsapi/v2/launch",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/payapi/v1/paymentprofiles",
+    "query_keys": [],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/platapi/v1.1/shoppers/{id}",
+    "query_keys": [
+      "auditClientIp",
+      "includes"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/platapi/v1/domains",
+    "query_keys": [
+      "statusGroups"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/platapi/v1/subscriptions",
+    "query_keys": [
+      "includes",
+      "limit",
+      "offset",
+      "productGroupKeys",
+      "sort"
+    ],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/platapi/v1/subscriptions/productGroups",
+    "query_keys": [
+      "includes",
+      "limit",
+      "sort"
+    ],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/productgraphapi/v1/gql/customer",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/products",
+    "query_keys": [],
+    "resource_type": "Document",
+    "initiator_type": "other",
+    "status": 200,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/products/api/customer-segment/segment/get",
+    "query_keys": [
+      "customerId",
+      "scopeId",
+      "scopeIdType",
+      "segmentId"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/products/commapi/v1/commerce/subscriptions",
+    "query_keys": [
+      "customerId",
+      "pageSize",
+      "status"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/products/commercembe/core/v1/stores/stores-summary",
+    "query_keys": [
+      "customerId"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/products/proxy/hosting/cpanel/accounts",
+    "query_keys": [],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 403,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      403
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/settings",
+    "query_keys": [],
+    "resource_type": "Document",
+    "initiator_type": "other",
+    "status": 404,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      404
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/tFcJr_EI3A/1W/evNRt_De/JEciGbcVuJDz2S/QRIkbg/d0IBXmN/DaC8B",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 4,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/tFcJr_EI3A/1W/evNRt_De/JEciGbcVuJDz2S/QRIkbg/d0IBXmN/DaC8B",
+    "query_keys": [],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 201,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 8,
+    "statuses": [
+      201
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/tFcJr_EI3A/1W/evNRt_De/z4/CzQNbg/cGQbKlh/AVCMq",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 4,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/tFcJr_EI3A/1W/evNRt_De/z4ciGbp7/bWUqbg/Yg9IXQU/TR2IM",
+    "query_keys": [
+      "v"
+    ],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 4,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "account.godaddy.com",
+    "path_template": "/websitesapi/v2/composite/website-list",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "airo-builder.godaddy.com",
+    "path_template": "/api/subscriptions",
+    "query_keys": [],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "cart.godaddy.com",
+    "path_template": "/checkoutapi/v1/carticon/experiment",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "cart.godaddy.com",
+    "path_template": "/checkoutapi/v1/carticon/launch",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "cart.godaddy.com",
+    "path_template": "/checkoutapi/v1/checkouts/CartIcon/assets",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "cdn.airo-sentinel.godaddy.com",
+    "path_template": "/loader/index.js",
+    "query_keys": [],
+    "resource_type": "Script",
+    "initiator_type": "parser",
+    "status": 200,
+    "mime_type": "text/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "csp.godaddy.com",
+    "path_template": "/eventbus/web",
+    "query_keys": [
+      "clientid"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 202,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 35,
+    "statuses": [
+      202
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "dcc.godaddy.com",
+    "path_template": "/control/portfolio",
+    "query_keys": [],
+    "resource_type": "Document",
+    "initiator_type": "other",
+    "status": 200,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "digitalcare.godaddy.com",
+    "path_template": "/dc-apis/customer-engagement/config",
+    "query_keys": [],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "digitalcare.godaddy.com",
+    "path_template": "/dc-apis/messaging-bundle/bundle.js",
+    "query_keys": [
+      "env",
+      "market"
+    ],
+    "resource_type": "Script",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "digitalcare.godaddy.com",
+    "path_template": "/dc-apis/proxy/contentful",
+    "query_keys": [
+      "content_type",
+      "fields.featureId",
+      "include",
+      "locale"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/vnd.contentful.delivery.v1+json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 8,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "domainsapi.godaddy.com",
+    "path_template": "/v0/customers/{uuid}/domains/getWithInsights",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "domainsapi.godaddy.com",
+    "path_template": "/v0/customers/{uuid}/specificTLDSuggestions",
+    "query_keys": [
+      "excludeCodes",
+      "promoteRebates",
+      "sortColumn",
+      "sortDirection"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 404,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      404
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "domainsapi.godaddy.com",
+    "path_template": "/v1/customers/{uuid}/domains/getActionEligibility",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "domainsapi.godaddy.com",
+    "path_template": "/v2/customers/{uuid}/domains/get",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "g.sst.godaddy.com",
+    "path_template": "/_/service_worker/65d0/sw_iframe.html",
+    "query_keys": [
+      "1p",
+      "origin"
+    ],
+    "resource_type": "Document",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 3,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "g.sst.godaddy.com",
+    "path_template": "/csp/collect",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 21,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "g.sst.godaddy.com",
+    "path_template": "/g/collect",
+    "query_keys": [
+      "_eu",
+      "_p",
+      "_s",
+      "_tu",
+      "ae",
+      "are",
+      "cid",
+      "dl",
+      "dma",
+      "dt",
+      "ecid",
+      "en",
+      "ep.anonymize_ip",
+      "epn.percent_scrolled",
+      "frm",
+      "gaf",
+      "gap.gtb",
+      "gcd",
+      "gcs",
+      "gtm",
+      "npa",
+      "pscdl",
+      "rcb",
+      "richsstsse",
+      "sct",
+      "seg",
+      "sid",
+      "sr",
+      "sst.em_event",
+      "sst.lpc",
+      "sst.navt",
+      "sst.rnd",
+      "sst.sp",
+      "sst.sw_exp",
+      "sst.tft",
+      "sst.ude",
+      "tag_exp",
+      "tfd",
+      "tid",
+      "uaa",
+      "uab",
+      "uafvl",
+      "uam",
+      "uamb",
+      "uap",
+      "uapv",
+      "uaw",
+      "ul",
+      "ur",
+      "v"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "text/plain",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 3,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "g.sst.godaddy.com",
+    "path_template": "/gtag/js",
+    "query_keys": [
+      "id",
+      "l"
+    ],
+    "resource_type": "Script",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/javascript",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "gui.godaddy.com",
+    "path_template": "/pcjson/applicationheader",
+    "query_keys": [
+      "plId",
+      "shopperId",
+      "sid"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "mgnt.dcc.api.godaddy.com",
+    "path_template": "/v1/customers/{uuid}/shopperInfo",
+    "query_keys": [
+      "marketId",
+      "returnFields",
+      "statusFilter"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "notifications-api.godaddy.com",
+    "path_template": "/v1/assets/px-assets-notifications",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "notifications-api.godaddy.com",
+    "path_template": "/v1/launch",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "pg.api.godaddy.com",
+    "path_template": "/v1/gql/customer",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 5,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "rad-api.godaddy.com",
+    "path_template": "/v4/cards/dcc-product-recommendations",
+    "query_keys": [
+      "appName",
+      "entities",
+      "visitorType"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "POST",
+    "scheme": "https",
+    "host": "sso.godaddy.com",
+    "path_template": "/v1/api/token/ui_heartbeat",
+    "query_keys": [],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 201,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 4,
+    "statuses": [
+      201
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "topology.care.godaddy.com",
+    "path_template": "/v1/care/storage/storage-frame",
+    "query_keys": [],
+    "resource_type": "Document",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "text/html",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 6,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.godaddy.com",
+    "path_template": "/domainfind/v1/merchrecommend/domain",
+    "query_keys": [
+      "key",
+      "pagesize",
+      "pagestart",
+      "req_id"
+    ],
+    "resource_type": "XHR",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 1,
+    "statuses": [
+      200
+    ]
+  },
+  {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.godaddy.com",
+    "path_template": "/domainfind/v1/merchrecommend/domain",
+    "query_keys": [
+      "key",
+      "pagesize",
+      "req_id"
+    ],
+    "resource_type": "Fetch",
+    "initiator_type": "script",
+    "status": 200,
+    "mime_type": "application/json",
+    "from_disk_cache": false,
+    "from_service_worker": false,
+    "observed_count": 2,
+    "statuses": [
+      200
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "name": "@zaydiscold/godaddy-cli",
+  "version": "0.1.0",
+  "description": "GoDaddy official API map plus read-first CLI planners for domains, DNS, certs, orders, and subscriptions.",
+  "type": "module",
+  "bin": {
+    "godaddy-cli": "./dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/lib.js",
+    "./data": "./dist/data.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "cli": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Zayd Khan (@ColdCooks / zaydiscold)",
+  "license": "MIT"
+}
+

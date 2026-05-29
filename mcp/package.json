@@ -1,0 +1,18 @@
+{
+  "name": "@zaydiscold/godaddy-cli-mcp",
+  "version": "0.1.0",
+  "description": "Private stdio MCP companion for godaddy-cli",
+  "type": "module",
+  "bin": {
+    "godaddy-cli-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@zaydiscold/godaddy-cli": "workspace:*"
+  }
+}
+

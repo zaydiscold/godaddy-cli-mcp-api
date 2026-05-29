@@ -1,0 +1,70 @@
+risk_class	api	method	path	summary	execution_barrier
+write	abuse	POST	/v1/abuse/tickets	Create a new abuse ticket	requires_allow_writes
+write	abuse	POST	/v2/abuse/tickets	Create a new abuse ticket	requires_allow_writes
+destructive	aftermarket	DELETE	/v1/aftermarket/listings	Remove listings from GoDaddy Auction	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	aftermarket	POST	/v1/aftermarket/listings/expiry	Add expiry listings into GoDaddy Auction	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	ans	POST	/v1/agents/register	Register a new agent with the ANS	requires_allow_writes_and_purchase_confirm
+destructive	ans	POST	/v1/agents/{agentId}/revoke	Revoke an active agent or cancel a pending registration	requires_allow_writes_and_explicit_confirm
+write	ans	POST	/v1/agents/{agentId}/verify-dns	Verify DNS records configured	requires_allow_writes
+write	ans	POST	/v1/agents/{agentId}/certificates/identity	Submit identity certificate CSR	requires_allow_writes
+purchase_or_billing	ans	POST	/v1/agents/{agentId}/certificates/server/renewal	Submit server certificate renewal request	requires_allow_writes_and_purchase_confirm
+destructive	ans	DELETE	/v1/agents/{agentId}/certificates/server/renewal	Cancel pending renewal	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	ans	POST	/v1/agents/{agentId}/certificates/server/renewal/verify-acme	Verify ACME challenges for pending server cert renewal	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	auctions	POST	/v1/customers/{customerId}/aftermarket/listings/bids	Places multiple bids with a single request.	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	certificates	POST	/v1/certificates	Create a pending order for certificate	requires_allow_writes_and_purchase_confirm
+write	certificates	POST	/v1/certificates/{certificateId}/email/{emailId}/resend	Resend an email	requires_allow_writes
+write	certificates	POST	/v1/certificates/{certificateId}/email/resend/{emailAddress}	Add alternate email address	requires_allow_writes
+write	certificates	POST	/v1/certificates/{certificateId}/email/{emailId}/resend/{emailAddress}	Resend email to email address	requires_allow_writes
+destructive	certificates	DELETE	/v1/certificates/{certificateId}/callback	Unregister system callback	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	certificates	PUT	/v1/certificates/{certificateId}/callback	Register of certificate action callback	requires_allow_writes_and_purchase_confirm
+destructive	certificates	POST	/v1/certificates/{certificateId}/cancel	Cancel a pending certificate	requires_allow_writes_and_explicit_confirm
+write	certificates	POST	/v1/certificates/{certificateId}/reissue	Reissue active certificate	requires_allow_writes
+purchase_or_billing	certificates	POST	/v1/certificates/{certificateId}/renew	Renew active certificate	requires_allow_writes_and_purchase_confirm
+destructive	certificates	POST	/v1/certificates/{certificateId}/revoke	Revoke active certificate	requires_allow_writes_and_explicit_confirm
+write	certificates	POST	/v1/certificates/{certificateId}/verifyDomainControl	Check Domain Control	requires_allow_writes
+purchase_or_billing	certificates	POST	/v2/certificates	Create a pending order for certificate	requires_allow_writes_and_purchase_confirm
+write	certificates	POST	/v2/certificates/{certificateId}/reissue	Reissue active certificate	requires_allow_writes
+purchase_or_billing	domains	POST	/v1/domains/purchase	Purchase and register the specified Domain	requires_allow_writes_and_purchase_confirm
+destructive	domains	DELETE	/v1/domains/{domain}	Cancel a purchased domain	requires_allow_writes_and_explicit_confirm
+write	domains	PATCH	/v1/domains/{domain}	Update details for the specified Domain	requires_allow_writes
+write	domains	PATCH	/v1/domains/{domain}/contacts	Update domain	requires_allow_writes
+destructive	domains	DELETE	/v1/domains/{domain}/privacy	Submit a privacy cancellation request for the given domain	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	domains	POST	/v1/domains/{domain}/privacy/purchase	Purchase privacy for a specified domain	requires_allow_writes_and_purchase_confirm
+write	domains	PATCH	/v1/domains/{domain}/records	Add the specified DNS Records to the specified Domain	requires_allow_writes
+write	domains	PUT	/v1/domains/{domain}/records	Replace all DNS Records for the specified Domain	requires_allow_writes
+write	domains	PUT	/v1/domains/{domain}/records/{type}/{name}	Replace all DNS Records for the specified Domain with the specified Type and Name	requires_allow_writes
+destructive	domains	DELETE	/v1/domains/{domain}/records/{type}/{name}	Delete all DNS Records for the specified Domain with the specified Type and Name	requires_allow_writes_and_explicit_confirm
+write	domains	PUT	/v1/domains/{domain}/records/{type}	Replace all DNS Records for the specified Domain with the specified Type	requires_allow_writes
+purchase_or_billing	domains	POST	/v1/domains/{domain}/renew	Renew the specified Domain	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v1/domains/{domain}/transfer	Purchase and start or restart transfer process	requires_allow_writes_and_purchase_confirm
+write	domains	POST	/v1/domains/{domain}/verifyRegistrantEmail	Re-send Contact E-mail Verification for specified Domain	requires_allow_writes
+destructive	domains	DELETE	/v2/customers/{customerId}/domains/{domain}/changeOfRegistrant	Cancels a pending change of registrant request for a given domain	requires_allow_writes_and_explicit_confirm
+write	domains	PATCH	/v2/customers/{customerId}/domains/{domain}/dnssecRecords	Add the specifed DNSSEC records to the domain	requires_allow_writes
+destructive	domains	DELETE	/v2/customers/{customerId}/domains/{domain}/dnssecRecords	Remove the specifed DNSSEC record from the domain	requires_allow_writes_and_explicit_confirm
+write	domains	PUT	/v2/customers/{customerId}/domains/{domain}/nameServers	Replaces the existing name servers on the domain.	requires_allow_writes
+write	domains	PATCH	/v2/customers/{customerId}/domains/{domain}/privacy/forwarding	Update privacy email forwarding settings to determine how emails are delivered	requires_allow_writes
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/redeem	Purchase a restore for the given domain to bring it out of redemption	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/renew	Renew the specified Domain	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/transfer	Purchase and start or restart transfer process	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferInAccept	Accepts the transfer in	requires_allow_writes_and_purchase_confirm
+destructive	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferInCancel	Cancels the transfer in	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferInRestart	Restarts transfer in request from the beginning	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferInRetry	Retries the current transfer in request with supplied Authorization code	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferOut	Initiate transfer out to another registrar for a .uk domain.	requires_allow_writes_and_purchase_confirm
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferOutAccept	Accept transfer out	requires_allow_writes_and_purchase_confirm
+destructive	domains	POST	/v2/customers/{customerId}/domains/{domain}/transferOutReject	Reject transfer out	requires_allow_writes_and_explicit_confirm
+destructive	domains	DELETE	/v2/customers/{customerId}/domains/forwards/{fqdn}	Submit a forwarding cancellation request for the given fqdn	requires_allow_writes_and_explicit_confirm
+write	domains	PUT	/v2/customers/{customerId}/domains/forwards/{fqdn}	Modify the forwarding information for the given fqdn	requires_allow_writes
+write	domains	POST	/v2/customers/{customerId}/domains/forwards/{fqdn}	Create a new forwarding configuration for the given FQDN	requires_allow_writes
+destructive	domains	DELETE	/v2/customers/{customerId}/domains/{domain}/actions/{type}	Cancel the most recent user action for the specified domain	requires_allow_writes_and_explicit_confirm
+write	domains	PUT	/v2/customers/{customerId}/domains/notifications/optIn	Opt in to recieve notifications for the submitted notification types	requires_allow_writes
+write	domains	POST	/v2/customers/{customerId}/domains/notifications/{notificationId}/acknowledge	Acknowledge a domain notification	requires_allow_writes
+purchase_or_billing	domains	POST	/v2/customers/{customerId}/domains/register	Purchase and register the specified Domain	requires_allow_writes_and_purchase_confirm
+write	domains	PATCH	/v2/customers/{customerId}/domains/{domain}/contacts	Update domain contacts	requires_allow_writes
+write	domains	POST	/v2/customers/{customerId}/domains/{domain}/regenerateAuthCode	Regenerate the auth code for the given domain	requires_allow_writes
+purchase_or_billing	shoppers	POST	/v1/shoppers/subaccount	Create a Subaccount owned by the authenticated Reseller	requires_allow_writes_and_purchase_confirm
+write	shoppers	POST	/v1/shoppers/{shopperId}	Update details for the specified Shopper	requires_allow_writes
+destructive	shoppers	DELETE	/v1/shoppers/{shopperId}	Request the deletion of a shopper profile	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	shoppers	PUT	/v1/shoppers/{shopperId}/factors/password	Set subaccount's password	requires_allow_writes_and_purchase_confirm
+destructive	subscriptions	DELETE	/v1/subscriptions/{subscriptionId}	Cancel the specified Subscription	requires_allow_writes_and_explicit_confirm
+purchase_or_billing	subscriptions	PATCH	/v1/subscriptions/{subscriptionId}	Update details for the specified Subscription	requires_allow_writes_and_purchase_confirm
