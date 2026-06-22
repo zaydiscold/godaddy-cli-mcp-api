@@ -1,4 +1,4 @@
-# godaddy-cli
+# GoDaddy CLI (MCP + API)
 
 I keep my domains on GoDaddy, and I kept hitting the same wall: every tool out there only does DNS. The GoDaddy API is actually huge — registrar, certificates, orders, subscriptions, shoppers, the new agent-name-service stuff — but none of it was usable from a terminal or wired up for an agent. So I sat down, mapped the whole documented surface, and built this on top of the map.
 
